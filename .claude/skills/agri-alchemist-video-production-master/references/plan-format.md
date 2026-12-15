@@ -47,7 +47,8 @@ Paths are relative to the plan file. Times are seconds. Segments play in order.
       "header": "SPECIMEN 01", "fig": 3,
       "media": "raw/specimen.jpg",   // optional photo or clip inset in a white frame (slow Ken Burns)
       "media_in": 1.0, "media_w": 0.74, "media_aspect": 1.25, "media_y": 0.30,
-      "headline": ["Its name", "Harsingar"], "label": "Parijat · Shiuli", "sfx": "paper.m4a"
+      "headline": ["Its name", "Harsingar"], "label": "Parijat · Shiuli", "sfx": "paper.m4a",
+      "audio_src": "raw/IMG_0412.MOV", "audio_in": 5.62   // optional: speaker's voice continues under the card
     }
   ]
 }

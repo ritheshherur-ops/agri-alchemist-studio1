@@ -84,7 +84,9 @@ def headline_png(brand, lines, W, H, path, on="footage", colors=None):
 
 def label_png(brand, text, W, path, style="tape"):
     """Small monospace caps label (refs 7 & 9 'tape' / 'tag'), e.g. 'SAPTA = 7 · PARNI = LEAVES'."""
-    f = font(brand, "mono_font", 34); text = text.upper()
+    text = text.upper(); size = 34
+    while size > 20 and font(brand, "mono_font", size).getlength(text) > W * 0.80: size -= 2
+    f = font(brand, "mono_font", size)
     tw = int(f.getlength(text)); pad = 28; h = 78
     im = Image.new("RGBA", (tw + pad * 2 + 20, h + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     if style == "tag":  # solid accent tag, white text
@@ -96,7 +98,7 @@ def label_png(brand, text, W, path, style="tape"):
         pts = [(10, 10)] + [(10 + tw + pad * 2 - (6 if k % 2 else 0), 10 + k * h / 6) for k in range(7)] + \
               [(10, 10 + h)] + [(10 + (6 if k % 2 else 0), 10 + h - k * h / 6) for k in range(7)]
         d.polygon(pts, fill=hexrgb(brand["tape"], 245)); col = brand["ink"]
-    d.text((10 + pad, 10 + (h - 40) // 2), text, font=f, fill=hexrgb(col))
+    d.text((10 + pad, 10 + (h - size - 6) // 2), text, font=f, fill=hexrgb(col))
     im.save(path); return path, im.size
 
 def paper_bg(brand, W, H, path, dark=False, header="", fig=None, seed=1):
@@ -213,13 +215,19 @@ def render_segment(i, seg, plan, brand, tmp, W, H, fps, preview):
             last = "[c2]"
         fc.append(f"{last}null[base]")
         on = "dark" if dark else "paper"
+        if seg.get("audio_src"):  # keep the speaker's voice running under a card (no silent gap)
+            ai = len([x for x in inputs if x == "-i"])
+            inputs += ["-ss", f"{float(seg.get('audio_in', 0)):.3f}", "-t", f"{dur:.3f}", "-i", seg["audio_src"]]
+            fc.append(f"[{ai}:a]asetpts=PTS-STARTPTS,aresample=48000,"
+                      f"afade=t=in:st=0:d=0.03,afade=t=out:st={max(dur-0.03,0):.3f}:d=0.03[aout]")
+            audio_map = "[aout]"
     else:
         raise SystemExit(f"unknown segment type {kind}")
 
     # graphics: optional scrim, headline lines (staggered rise-in), label
     cur = "[base]"; idx = len([x for x in inputs if x == "-i"])
     if seg.get("headline"):
-        if kind == "clip" and seg.get("scrim", True):
+        if kind == "clip" and seg.get("scrim", float(seg.get("headline_y", 0.11)) < 0.3):
             inputs += ["-loop", "1", "-t", f"{dur:.3f}", "-i", scrim_png(W, H, os.path.join(tmp, f"scrim_{i}.png"))]
             fc.append(f"{cur}[{idx}:v]overlay=0:0:shortest=1[s{i}]"); cur = f"[s{i}]"; idx += 1
         parts, _ = headline_png(brand, seg["headline"], W, H, os.path.join(tmp, f"hl_{i}"),
@@ -264,7 +272,7 @@ def build_captions(plan, brand, seg_meta, W, H, path):
     if mode == "off": return None
     style = cap.get("style", "clean")
     fontname = {"clean": "Montserrat", "serif": "Instrument Serif", "bold": "Anton"}[style]
-    size = {"clean": 70, "serif": 80, "bold": 96}[style]
+    size = int(cap.get("size", {"clean": 70, "serif": 80, "bold": 96}[style]))
     col = cap.get("color", brand["white"]); hi = cap.get("highlight", brand["accent"])
     def ass_col(h): h = h.lstrip("#"); return f"&H00{h[4:6]}{h[2:4]}{h[0:2]}"
     def tag_col(h): h = h.lstrip("#"); return f"&H{h[4:6]}{h[2:4]}{h[0:2]}&"

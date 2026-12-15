@@ -89,6 +89,8 @@ Default is the **hard cut** (≈90 % of all transitions in the set). Allowed, sp
 - Captions (talking head / real-tour): Montserrat bold 70 px (`clean`), Anton 96 px caps (`bold`),
   or Instrument Serif 80 px (`serif`, ref 6 feel). 2–4 words per line, keyword in accent. Position 66–70 %
   of height (above Instagram's bottom UI, below the face). Captions skip cards (the headline is the caption).
+- Selfie / close talking heads put the face in the top 40 %: set `headline_y` 0.40 (chest height) so the
+  headline never covers the face; captions one line (`size` 70, `max_words` 3) at `y` 0.70.
 - Safe zone: keep text out of the bottom 22 % and right 12 % (Instagram buttons and caption overlay),
   and out of the top 6 %.
 - Hinglish captions: write `captions.lines` in Roman script by hand from the Devanagari transcript; keep
