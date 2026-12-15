@@ -206,6 +206,9 @@ GRADES = {
     "night-moody": "eq=contrast=1.10:brightness=-0.04:saturation=0.92,colorbalance=bs=.06:bm=.03",
     "macro-pop": "eq=contrast=1.08:saturation=1.18,unsharp=5:5:0.6",
     "archive-bw": "hue=s=0,eq=contrast=1.12",
+    # phone footage that looks flat/dull: light denoise, contrast, vibrance, warm highlights, sharpen
+    "promo-vivid": "hqdn3d=1.2:1.2:3:3,eq=contrast=1.10:brightness=0.015:saturation=1.08:gamma=0.97,"
+                   "vibrance=intensity=0.28,colorbalance=rh=.03:gh=.01:bh=-.03:bs=.02,unsharp=5:5:0.7:5:5:0",
 }
 
 # ---------------------------------------------------------------- segment rendering
@@ -223,10 +226,10 @@ def render_segment(i, seg, plan, brand, tmp, W, H, fps, preview):
         inputs += ["-ss", f"{t_in:.3f}", "-t", f"{t_out - t_in:.3f}", "-i", src]
         z = float(seg.get("zoom", 1.0)); push = float(seg.get("push", 0.0))  # push: extra zoom reached at end
         fx = float(seg.get("focus_x", 0.5)); fy = float(seg.get("focus_y", 0.45))
-        cover = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
+        cover = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}"
         if z != 1 or push:
             zexpr = f"({z}+{push}*t/{max(dur,0.01):.3f})" if push else f"{z}"
-            zoomf = (f"scale=w='trunc({W}*{zexpr}/2)*2':h='trunc({H}*{zexpr}/2)*2':eval=frame,"
+            zoomf = (f"scale=w='trunc({W}*{zexpr}/2)*2':h='trunc({H}*{zexpr}/2)*2':eval=frame:flags=lanczos,"
                      f"crop={W}:{H}:x='(iw-{W})*{fx}':y='(ih-{H})*{fy}'")
             cover += "," + zoomf
         vf = f"[0:v]setpts=(PTS-STARTPTS)/{speed},fps={fps},{cover}" + (f",{grade}" if grade else "") + ",setsar=1,format=yuva420p[base]"
