@@ -21,7 +21,7 @@ SFX = os.path.join(ROOT, "assets", "sfx")
 
 DEFAULT_BRAND = {
     "name": "AGRI ALCHEMIST",
-    "handle": "@agri.alchemist",
+    "handle": "@agri_alchemist",
     "paper": "#D9C9A6", "paper_dark": "#17150F", "ink": "#1F1B16", "white": "#F7F3EA",
     "accent": "#E8601C",        # saffron orange: line 2 of every headline
     "accent_alt": "#C8302A",    # sindoor red: warnings, myths, "WHY?" beats
@@ -116,7 +116,7 @@ def paper_bg(brand, W, H, path, dark=False, header="", fig=None, seed=1):
     if header is not None:
         f = font(brand, "mono_font", 24); c = (0, 0, 0, 130) if not dark else (255, 255, 255, 110)
         d = ImageDraw.Draw(im); y = int(H * 0.055)
-        d.text((int(W * .07), y), f"{brand['handle']}  ·  {header}".upper(), font=f, fill=c)
+        d.text((int(W * .07), y), f"{brand['handle']}  ·  {header.upper()}", font=f, fill=c)
         if fig is not None:
             t = f"FIG. {fig}"; d.text((W - int(W * .07) - f.getlength(t), y), t, font=f, fill=c)
         d.line([(int(W * .07), y + 40), (W - int(W * .07), y + 40)], fill=c, width=2)
