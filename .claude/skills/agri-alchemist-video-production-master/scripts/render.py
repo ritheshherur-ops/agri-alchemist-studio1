@@ -29,7 +29,60 @@ DEFAULT_BRAND = {
     "tape": "#EFE6CF",
     "headline_font": "Anton-Regular.ttf", "mono_font": "SpaceMono-Bold.ttf",
     "caption_font": "Montserrat.ttf", "serif_font": "InstrumentSerif-Italic.ttf",
+    # "luxe" look: Cinzel caps (tracked) + Playfair Display italic, champagne-gold hairlines
+    "lux_caps_font": "Cinzel-SemiBold.ttf", "lux_serif_font": "PlayfairDisplay-SemiBold.ttf",
+    "lux_italic_font": "PlayfairDisplay-SemiBoldItalic.ttf", "gold": "#E9C27A",
 }
+
+def tracked(d, xy, text, f, fill, track):
+    """Draw text with extra letter spacing (track = px between letters)."""
+    x, y = xy
+    for ch in text:
+        d.text((x, y), ch, font=f, fill=fill); x += f.getlength(ch) + track
+
+def tracked_len(text, f, track):
+    return sum(f.getlength(c) for c in text) + track * max(len(text) - 1, 0)
+
+def luxe_headline_png(brand, lines, W, H, path, colors=None):
+    """Luxury headline: line 1 tracked Cinzel caps + gold hairline, line 2 large Playfair italic. Centred."""
+    out, y = [], 0
+    for i, ln in enumerate(lines):
+        first = i == 0 and len(lines) > 1
+        col = colors[i] if colors and i < len(colors) else (brand["white"] if first else brand["gold"])
+        if first:
+            ln = ln.upper(); size = 50; track = 9
+            while size > 26 and tracked_len(ln, font(brand, "lux_caps_font", size), track) > W * 0.84: size -= 2
+            f = font(brand, "lux_caps_font", size); tw = tracked_len(ln, f, track)
+        else:
+            size = 128
+            while size > 40 and font(brand, "lux_italic_font", size).getlength(ln) > W * 0.86: size -= 4
+            f = font(brand, "lux_italic_font", size); tw = f.getlength(ln); track = 0
+        lh = int(size * 1.35) + (26 if first else 0)
+        im = Image.new("RGBA", (W, lh + 30), (0, 0, 0, 0))
+        x = int((W - tw) / 2)
+        shd = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(shd)
+        (tracked(sd, (x + 2, 5), ln, f, (0, 0, 0, 150), track) if first else sd.text((x + 2, 5), ln, font=f, fill=(0, 0, 0, 150)))
+        im = Image.alpha_composite(im, shd.filter(ImageFilter.GaussianBlur(7))); d = ImageDraw.Draw(im)
+        if first:
+            tracked(d, (x, 0), ln, f, hexrgb(col), track)
+            ry = int(size * 1.22) + 6; rw = int(min(tw, W * 0.5) * 0.5)
+            d.line([(W // 2 - rw // 2, ry), (W // 2 + rw // 2, ry)], fill=hexrgb(brand["gold"], 230), width=2)
+            d.ellipse([W // 2 - 4, ry - 4, W // 2 + 4, ry + 4], fill=hexrgb(brand["gold"]))
+        else:
+            d.text((x, 0), ln, font=f, fill=hexrgb(col))
+        p = f"{path}_l{i}.png"; im.save(p); out.append((p, y)); y += lh
+    return out, y
+
+def luxe_label_png(brand, text, W, path):
+    """Tracked Cinzel caps in a dark translucent capsule with a thin gold border."""
+    text = text.upper(); size = 30; track = 6
+    while size > 18 and tracked_len(text, font(brand, "lux_caps_font", size), track) > W * 0.70: size -= 2
+    f = font(brand, "lux_caps_font", size); tw = int(tracked_len(text, f, track)); padx, h = 40, int(size * 2.3)
+    im = Image.new("RGBA", (tw + padx * 2 + 20, h + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([10, 10, 10 + tw + padx * 2, 10 + h], radius=h // 2, fill=(20, 14, 8, 150),
+                        outline=hexrgb(brand["gold"], 235), width=2)
+    tracked(d, (10 + padx, 10 + (h - size) // 2 - 4), text, f, hexrgb(brand["white"]), track)
+    im.save(path); return path, im.size
 
 def sh(cmd, **kw):
     r = subprocess.run(cmd, capture_output=True, text=True, **kw)
@@ -230,8 +283,11 @@ def render_segment(i, seg, plan, brand, tmp, W, H, fps, preview):
         if kind == "clip" and seg.get("scrim", float(seg.get("headline_y", 0.11)) < 0.3):
             inputs += ["-loop", "1", "-t", f"{dur:.3f}", "-i", scrim_png(W, H, os.path.join(tmp, f"scrim_{i}.png"))]
             fc.append(f"{cur}[{idx}:v]overlay=0:0:shortest=1[s{i}]"); cur = f"[s{i}]"; idx += 1
-        parts, _ = headline_png(brand, seg["headline"], W, H, os.path.join(tmp, f"hl_{i}"),
-                                on=on, colors=seg.get("headline_colors"))
+        if plan.get("look") == "luxe":
+            parts, _ = luxe_headline_png(brand, seg["headline"], W, H, os.path.join(tmp, f"hl_{i}"), colors=seg.get("headline_colors"))
+        else:
+            parts, _ = headline_png(brand, seg["headline"], W, H, os.path.join(tmp, f"hl_{i}"),
+                                    on=on, colors=seg.get("headline_colors"))
         y0 = int(H * float(seg.get("headline_y", 0.11)))
         delays = seg.get("headline_delays") or [0.0 + 0.35 * k for k in range(len(parts))]
         for k, (pth, yoff) in enumerate(parts):
@@ -241,7 +297,10 @@ def render_segment(i, seg, plan, brand, tmp, W, H, fps, preview):
             fc.append(f"{cur}[h{i}_{k}]overlay=0:'{y0 + yoff}+28*max(0\\,1-(t-{d:.2f})/{rise})':shortest=1[o{i}_{k}]")
             cur = f"[o{i}_{k}]"; idx += 1
     if seg.get("label"):
-        lp, (lw, lh) = label_png(brand, seg["label"], W, os.path.join(tmp, f"lb_{i}.png"), seg.get("label_style", "tape"))
+        if seg.get("label_style") == "luxe":
+            lp, (lw, lh) = luxe_label_png(brand, seg["label"], W, os.path.join(tmp, f"lb_{i}.png"))
+        else:
+            lp, (lw, lh) = label_png(brand, seg["label"], W, os.path.join(tmp, f"lb_{i}.png"), seg.get("label_style", "tape"))
         inputs += ["-loop", "1", "-t", f"{dur:.3f}", "-i", lp]
         d = float(seg.get("label_at", 0.6)); ly = int(H * float(seg.get("label_y", 0.74)))
         lx = int(seg.get("label_x", (W - lw) // 2)) if not isinstance(seg.get("label_x"), float) else int(W * seg["label_x"])
@@ -271,8 +330,8 @@ def build_captions(plan, brand, seg_meta, W, H, path):
     mode = cap.get("mode", "off")
     if mode == "off": return None
     style = cap.get("style", "clean")
-    fontname = {"clean": "Montserrat", "serif": "Instrument Serif", "bold": "Anton"}[style]
-    size = int(cap.get("size", {"clean": 70, "serif": 80, "bold": 96}[style]))
+    fontname = {"clean": "Montserrat", "serif": "Instrument Serif", "bold": "Anton", "luxe": "Playfair Display SemiBold"}[style]
+    size = int(cap.get("size", {"clean": 70, "serif": 80, "bold": 96, "luxe": 64}[style]))
     col = cap.get("color", brand["white"]); hi = cap.get("highlight", brand["accent"])
     def ass_col(h): h = h.lstrip("#"); return f"&H00{h[4:6]}{h[2:4]}{h[0:2]}"
     def tag_col(h): h = h.lstrip("#"); return f"&H{h[4:6]}{h[2:4]}{h[0:2]}&"
@@ -307,7 +366,10 @@ def build_captions(plan, brand, seg_meta, W, H, path):
         if style == "bold": text = text.upper()
         for tok in text.split():
             bare = re.sub(r"[^\w]", "", tok.lower())
-            out.append(f"{{\\c{tag_col(hi)}}}{tok}{{\\c{tag_col(col)}}}" if bare and bare in keys else tok)
+            if bare and bare in keys:
+                out.append(f"{{\\fnPlayfair Display SemiBold Italic\\c{tag_col(hi)}}}{tok}{{\\fn{fontname}\\c{tag_col(col)}}}"
+                           if style == "luxe" else f"{{\\c{tag_col(hi)}}}{tok}{{\\c{tag_col(col)}}}")
+            else: out.append(tok)
         return " ".join(out)
     hdr = f"""[Script Info]
 ScriptType: v4.00+
@@ -317,7 +379,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{fontname},{size},{ass_col(col)},{ass_col(col)},{ass_col(cap.get('outline_color','#101010'))},&H64000000,1,0,0,0,100,100,0,0,1,{4 if style != 'serif' else 2},{2},2,90,90,{y_margin},1
+Style: Cap,{fontname},{size},{ass_col(col)},{ass_col(col)},{ass_col(cap.get('outline_color','#101010'))},&H78000000,{0 if style == 'luxe' else 1},0,0,0,100,100,{1 if style == 'luxe' else 0},0,1,{2.2 if style == 'luxe' else (4 if style != 'serif' else 2)},{3 if style == 'luxe' else 2},2,90,90,{y_margin},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -339,7 +401,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         e = min(e + 0.05, lines[k + 1][0] - 0.01) if k + 1 < len(lines) else e + 0.3
         for a_, b_ in cards_all:
             if s < a_ < e: e = a_ - 0.02
-        ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{{\\fad(60,40)}}{fmt(t)}")
+        ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{{\\fad({120 if style == 'luxe' else 60},60)}}{fmt(t)}")
     open(path, "w").write(hdr + "\n".join(ev) + "\n")
     return path
 
