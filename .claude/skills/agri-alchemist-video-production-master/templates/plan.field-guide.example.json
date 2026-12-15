@@ -1,0 +1,22 @@
+{
+  "output": "edit/test_harsingar.mp4",
+  "grade": "garden-warm",
+  "voiceover": {"src": "refs/Instagram7.mp4", "offset": 0},
+  "music": {"src": "bed_warm.m4a", "gain_db": -20, "duck": true},
+  "captions": {"mode": "on", "style": "clean", "y": 0.68, "keywords": ["safed", "ek"],
+    "lines": [{"start": 0.1, "end": 2.4, "text": "Socho, subah subah zameen par"},
+              {"start": 2.4, "end": 4.6, "text": "safed phoolon ki poori chaadar"},
+              {"start": 4.8, "end": 7.2, "text": "lekin ped par ek bhi phool nahi"}]},
+  "segments": [
+    {"type": "clip", "src": "refs/Instagram6.mp4", "in": 28.0, "out": 30.4, "audio": "mute",
+     "headline": ["Every morning", "A white carpet"], "sfx": "whoosh.m4a", "push": 0.08},
+    {"type": "clip", "src": "refs/Instagram6.mp4", "in": 20.0, "out": 22.2, "audio": "mute", "zoom": 1.15,
+     "headline": ["But on the tree?", "Zero!"], "headline_colors": ["#F7F3EA", "#C8302A"], "sfx": "thump.m4a"},
+    {"type": "card", "dur": 3.0, "header": "SPECIMEN 01", "fig": 1, "media": "refs/Instagram6.mp4", "media_in": 28.4,
+     "headline": ["Its name", "Harsingar"], "label": "Nyctanthes arbor-tristis", "label_at": 1.2, "sfx": "paper.m4a"},
+    {"type": "card", "bg": "dark", "dur": 1.6, "header": "FIELD NOTES", "headline": ["Why so", "sad?"],
+     "headline_colors": ["#F7F3EA", "#C8302A"], "sfx": "pop.m4a"},
+    {"type": "clip", "src": "refs/Instagram6.mp4", "in": 37.2, "out": 39.6, "audio": "mute", "speed": 0.8,
+     "headline": ["Lives only", "one night"], "label": "Lifespan: 1 night", "label_style": "tag"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "output": "edit/test_talkinghead.mp4",
+  "grade": "natural",
+  "music": {"src": "bed_playful.m4a", "gain_db": -24},
+  "captions": {"mode": "on", "style": "bold", "max_words": 3, "y": 0.66, "keywords": ["quit", "90", "working"]},
+  "segments": [
+    {"type": "clip", "src": "refs/Instagram4.mp4", "in": 0.0, "out": 4.15, "words_json": "edit/transcripts/Instagram4.json", "push": 0.06},
+    {"type": "card", "bg": "dark", "dur": 1.4, "headline": ["Month", "two"], "sfx": "whoosh.m4a"},
+    {"type": "clip", "src": "refs/Instagram4.mp4", "in": 17.1, "out": 21.0, "words_json": "edit/transcripts/Instagram4.json", "zoom": 1.2, "focus_y": 0.3}
+  ]
+}
