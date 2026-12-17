@@ -103,7 +103,8 @@ class Scene:
 
     def el(self, name, x, y, w=None, h=None, inner="", cls="pc", style="", bcls="b", z=None):
         st = f"left:{x}px;top:{y}px;" + (f"width:{w}px;" if w else "") + (f"height:{h}px;" if h else "") + (f"z-index:{z};" if z else "") + style
-        self.html.append(f'<div id="{self.sid}-{name}" class="{cls}" style="{st}"><div class="{bcls}">{inner}</div></div>')
+        occ = ' data-layout-allow-occlusion' if name.startswith("card") else ''
+        self.html.append(f'<div id="{self.sid}-{name}" class="{cls}"{occ} style="{st}"><div class="{bcls}">{inner}</div></div>')
 
     def tag(self, name, x, y, text, kind="", size=32, seed=None):
         self.el(name, x, y, inner=f'<div class="tag {kind}" style="font-size:{size}px;clip-path:{tagclip(seed or hash(name)%999)}">{text}</div>')
@@ -257,11 +258,14 @@ s.sfx("sfx/slide.wav", rel=0, vol=0.45); s.sfx("sfx/stamp.wav", 24.17, 0.6); s.s
 
 # 8. SHADE NET overlay src 26.95-29.96
 s = Scene("shade", 26.95, 29.96, seed=8)
-s.el("sun", 800, 280, 220, 220, S.sun("shade-s"))
-s.el("net", 30, 270, 1020, 250, S.net("shade-n", 1020, 250))
-s.tag("t1", 250, 540, "GROWN UNDER SHADE NET", "green", 38)
+s.el("sun", 770, 170, 240, 240, S.sun("shade-s"))
+s.el("net", 50, 300, 980, 270, S.net("shade-n", 980, 210, poles=True))
+s.el("rays", 120, 470, 840, 90, '<div style="width:100%;height:100%;background:repeating-linear-gradient(90deg,rgba(255,236,170,.0) 0 26px,rgba(255,236,170,.55) 26px 34px);-webkit-mask:linear-gradient(#000,transparent)"></div>', cls="flat")
+s.tag("t1", 250, 600, "GROWN UNDER SHADE NET", "green", 38)
 s.a(f"""pop("sun",{s.t(27.2)},{{s0:.2,r0:-40}});spin("#shade-s-rays",{s.t(27.2)},{s.t(29.96)},50);
-tl.fromTo(q("net"),{{y:-420,opacity:1}},{{y:0,opacity:1,duration:.5,ease:se("bounce.out",.5)}},{s.t(28.25)});
+tl.fromTo(q("net"),{{y:-520,opacity:1}},{{y:0,opacity:1,duration:.5,ease:se("bounce.out",.5)}},{s.t(28.25)});
+tl.fromTo(q("rays"),{{opacity:0}},{{opacity:1,duration:.3,ease:se("none",.3)}},{s.t(28.7)});
+tl.to(q("sun"),{{opacity:.75,duration:.3,ease:se("none",.3)}},{s.t(28.6)});
 pop("t1",{s.t(28.6)},{{d:.3}});""")
 s.sfx("sfx/pop.wav", 27.2, 0.35); s.sfx("sfx/slide.wav", 28.25, 0.4)
 
@@ -278,7 +282,7 @@ s.el("sunR", 700, 440, 200, 200, S.sun("compare-s"))
 s.el("plantR", 640, 690, 260, 325, S.plant("compare-pr"))
 s.el("thR", 910, 760, 70, 260, S.thermo("compare-tr"))
 s.el("q", 760, 1040, None, None, '<div class="big" style="font-size:120px;color:#C8302A">?</div>', cls="flat")
-s.el("st", 585, 1060, None, None, '<div class="stamp" style="font-size:62px;background:rgba(247,241,227,.94)">HEAT STRESS</div>')
+s.el("st", 585, 1060, None, None, '<div class="stamp" style="font-size:62px;background:rgba(247,241,227,.94)">HEAT STRESS</div>', z=6)
 s.tag("lL", 95, 1080, "SOFT, FILTERED LIGHT", "", 28)
 s.a(f"""pop("cardL",0.3,{{s0:.8,r0:-4,d:.3}});pop("hL",0.45,{{d:.25}});pop("netL",0.5,{{y0:-60,d:.3}});pop("plantL",0.55,{{y0:50}});pop("thL",0.65,{{d:.3}});
 tl.fromTo("#compare-tl-merc",{{scaleY:.35,transformOrigin:"50% 100%"}},{{scaleY:.35,duration:.01}},0);
@@ -344,7 +348,7 @@ s = Scene("meta", 50.30, 53.75, seed=13)
 s.tag("t1", 70, 330, "IN THE SHADE…", "green", 38)
 s.tag("t2", 70, 425, "METABOLISM SLOWS", "", 38)
 s.el("gauge", 640, 300, 340, 210, S.gauge("meta-g", ("LOW", "HIGH")))
-s.el("snail", 150, 505, 200, 130, S.snail())
+s.el("snail", 60, 500, 220, 140, S.snail())
 s.a(f"""pop("t1",{s.t(50.7)},{{d:.3}});
 pop("gauge",{s.t(51.5)},{{d:.3}});
 tl.fromTo("#meta-g-needle",{{rotation:65,svgOrigin:"170 180"}},{{rotation:-68,svgOrigin:"170 180",duration:.9,ease:se("power2.inOut",.9)}},{s.t(51.8)});
@@ -504,7 +508,6 @@ html,body{{margin:0;width:1080px;height:1920px;overflow:hidden;background:#111}}
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
   <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
   {chr(10).join(hosts)}
-  <audio id="music" class="clip" src="assets/bed.m4a" data-start="0" data-duration="{DUR}" data-track-index="5" data-volume="0.14" data-fade-out="2"></audio>
   {chr(10).join(sfx_tags)}
 </div>
 <script>window.__timelines=window.__timelines||{{}};window.__timelines["main"]=gsap.timeline({{paused:true}});</script>

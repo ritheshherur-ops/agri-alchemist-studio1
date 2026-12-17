@@ -32,12 +32,16 @@ def sun(sid):
 <g id="{sid}-rays">{rays}</g><circle cx="100" cy="100" r="62" fill="{SUN}"/><circle cx="100" cy="100" r="46" fill="#F7C65B"/></svg>'''
 
 
-def net(nid, w, h):
-    return f'''<svg viewBox="0 0 {w} {h}" width="100%" height="100%" preserveAspectRatio="none">
+def net(nid, w, h, poles=False):
+    sag = h * 0.28
+    shape = f"M0 12 Q{w/2} {12+sag} {w} 12 L{w} {h-40} Q{w/2} {h-40+sag} 0 {h-40} Z" if poles else f"M0 0 L{w} 0 L{w} {h} L0 {h} Z"
+    edge = f"M0 12 Q{w/2} {12+sag} {w} 12" if poles else f"M0 0 L{w} 0"
+    pl = (f'<rect x="-6" y="0" width="16" height="{h+60}" rx="6" fill="#6B5240"/><rect x="{w-10}" y="0" width="16" height="{h+60}" rx="6" fill="#6B5240"/>'
+          f'<circle cx="2" cy="10" r="12" fill="#4A382B"/><circle cx="{w-2}" cy="10" r="12" fill="#4A382B"/>') if poles else ""
+    return f'''<svg viewBox="0 0 {w} {h+60}" width="100%" height="100%" preserveAspectRatio="none" overflow="visible">
 <defs><pattern id="{nid}-p" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-<rect width="18" height="18" fill="{NET}" fill-opacity=".78"/><rect x="0" y="0" width="18" height="4" fill="#1F4426"/><rect x="0" y="0" width="4" height="18" fill="#1F4426"/></pattern></defs>
-<rect x="0" y="0" width="{w}" height="{h}" fill="url(#{nid}-p)"/>
-<rect x="0" y="0" width="{w}" height="10" fill="#183A20"/><rect x="0" y="{h-10}" width="{w}" height="10" fill="#183A20"/></svg>'''
+<rect width="18" height="18" fill="{NET}" fill-opacity=".72"/><rect x="0" y="0" width="18" height="4" fill="#1F4426"/><rect x="0" y="0" width="4" height="18" fill="#1F4426"/></pattern></defs>
+{pl}<path d="{shape}" fill="url(#{nid}-p)"/><path d="{edge}" stroke="#183A20" stroke-width="10" fill="none"/></svg>'''
 
 
 def thermo(tid):
@@ -155,10 +159,12 @@ def trowel():
 
 
 def snail():
-    return f'''<svg viewBox="0 0 200 130" width="100%" height="100%" overflow="visible">
-<path d="M10 118 L170 118 C185 118 192 100 180 92 L150 92 Z" fill="#C9B48A"/>
-<circle cx="95" cy="70" r="50" fill="{ORANGE}"/><path d="M95 70 m-30 0 a30 30 0 1 1 30 30 a20 20 0 1 1 -16 -26" stroke="#8E3A12" stroke-width="7" fill="none"/>
-<path d="M168 94 L176 50 M182 94 L196 56" stroke="#C9B48A" stroke-width="6"/><circle cx="176" cy="48" r="6" fill="{INK}"/><circle cx="196" cy="54" r="6" fill="{INK}"/></svg>'''
+    return f'''<svg viewBox="0 0 220 140" width="100%" height="100%" overflow="visible">
+<path d="M12 128 L176 128 C198 128 206 104 190 94 L160 92 Z" fill="#E3CFA2" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>
+<path d="M176 96 L184 46 M194 98 L210 54" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>
+<circle cx="184" cy="44" r="8" fill="{INK}"/><circle cx="210" cy="52" r="8" fill="{INK}"/>
+<circle cx="98" cy="74" r="54" fill="{ORANGE}" stroke="{INK}" stroke-width="5"/>
+<path d="M98 74 m-34 0 a34 34 0 1 1 34 34 a22 22 0 1 1 -18 -30 a10 10 0 1 1 10 14" stroke="#7A2E0C" stroke-width="8" fill="none" stroke-linecap="round"/></svg>'''
 
 
 def umbrella():

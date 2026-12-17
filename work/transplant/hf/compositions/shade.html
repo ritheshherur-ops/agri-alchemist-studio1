@@ -24,14 +24,14 @@
 </style>
 <div id="root" data-composition-id="shade" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
   <div id="shade-wrap" class="wrap clip" data-start="0" data-duration="3.013" data-track-index="0">
-    <div id="shade-stage" class="stage"><div id="shade-sun" class="pc" style="left:800px;top:280px;width:220px;height:220px;"><div class="b"><svg viewBox="-30 -30 260 260" width="100%" height="100%" overflow="visible">
+    <div id="shade-stage" class="stage"><div id="shade-sun" class="pc" style="left:770px;top:170px;width:240px;height:240px;"><div class="b"><svg viewBox="-30 -30 260 260" width="100%" height="100%" overflow="visible">
 <g id="shade-s-rays"><path transform="rotate(0 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(30 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(60 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(90 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(120 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(150 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(180 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(210 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(240 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(270 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(300 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(330 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/></g><circle cx="100" cy="100" r="62" fill="#F2B33D"/><circle cx="100" cy="100" r="46" fill="#F7C65B"/></svg></div></div>
-<div id="shade-net" class="pc" style="left:30px;top:270px;width:1020px;height:250px;"><div class="b"><svg viewBox="0 0 1020 250" width="100%" height="100%" preserveAspectRatio="none">
+<div id="shade-net" class="pc" style="left:50px;top:300px;width:980px;height:270px;"><div class="b"><svg viewBox="0 0 980 270" width="100%" height="100%" preserveAspectRatio="none" overflow="visible">
 <defs><pattern id="shade-n-p" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-<rect width="18" height="18" fill="#2E5E34" fill-opacity=".78"/><rect x="0" y="0" width="18" height="4" fill="#1F4426"/><rect x="0" y="0" width="4" height="18" fill="#1F4426"/></pattern></defs>
-<rect x="0" y="0" width="1020" height="250" fill="url(#shade-n-p)"/>
-<rect x="0" y="0" width="1020" height="10" fill="#183A20"/><rect x="0" y="240" width="1020" height="10" fill="#183A20"/></svg></div></div>
-<div id="shade-t1" class="pc" style="left:250px;top:540px;"><div class="b"><div class="tag green" style="font-size:38px;clip-path:polygon(9px 0%,4px 25%,7px 50%,9px 75%,10px 100%,calc(100% - 0px) 100%,calc(100% - 8px) 75%,calc(100% - 7px) 50%,calc(100% - 9px) 25%,calc(100% - 0px) 0%)">GROWN UNDER SHADE NET</div></div></div></div>
+<rect width="18" height="18" fill="#2E5E34" fill-opacity=".72"/><rect x="0" y="0" width="18" height="4" fill="#1F4426"/><rect x="0" y="0" width="4" height="18" fill="#1F4426"/></pattern></defs>
+<rect x="-6" y="0" width="16" height="270" rx="6" fill="#6B5240"/><rect x="970" y="0" width="16" height="270" rx="6" fill="#6B5240"/><circle cx="2" cy="10" r="12" fill="#4A382B"/><circle cx="978" cy="10" r="12" fill="#4A382B"/><path d="M0 12 Q490.0 70.80000000000001 980 12 L980 170 Q490.0 228.8 0 170 Z" fill="url(#shade-n-p)"/><path d="M0 12 Q490.0 70.80000000000001 980 12" stroke="#183A20" stroke-width="10" fill="none"/></svg></div></div>
+<div id="shade-rays" class="flat" style="left:120px;top:470px;width:840px;height:90px;"><div class="b"><div style="width:100%;height:100%;background:repeating-linear-gradient(90deg,rgba(255,236,170,.0) 0 26px,rgba(255,236,170,.55) 26px 34px);-webkit-mask:linear-gradient(#000,transparent)"></div></div></div>
+<div id="shade-t1" class="pc" style="left:250px;top:600px;"><div class="b"><div class="tag green" style="font-size:38px;clip-path:polygon(1px 0%,5px 25%,8px 50%,7px 75%,7px 100%,calc(100% - 4px) 100%,calc(100% - 8px) 75%,calc(100% - 5px) 50%,calc(100% - 1px) 25%,calc(100% - 5px) 0%)">GROWN UNDER SHADE NET</div></div></div></div>
   </div>
   <script>
   (function(){var SID="shade",SEED=64352;var tl=gsap.timeline({paused:true});
@@ -55,7 +55,9 @@ function spin(sel,t0,t1,deg){tl.fromTo(sel,{rotation:0},{rotation:deg,svgOrigin:
 
   
   pop("sun",0.253,{s0:.2,r0:-40});spin("#shade-s-rays",0.253,3.013,50);
-tl.fromTo(q("net"),{y:-420,opacity:1},{y:0,opacity:1,duration:.5,ease:se("bounce.out",.5)},1.303);
+tl.fromTo(q("net"),{y:-520,opacity:1},{y:0,opacity:1,duration:.5,ease:se("bounce.out",.5)},1.303);
+tl.fromTo(q("rays"),{opacity:0},{opacity:1,duration:.3,ease:se("none",.3)},1.753);
+tl.to(q("sun"),{opacity:.75,duration:.3,ease:se("none",.3)},1.653);
 pop("t1",1.653,{d:.3});
   boil(0,3.013);
   tl.set({},{},3.013);
