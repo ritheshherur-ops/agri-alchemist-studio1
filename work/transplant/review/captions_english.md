@@ -1,0 +1,51 @@
+# English captions: please check the translation
+
+Source time in the raw clip, then the caption. `*word*` = highlighted keyword.
+
+-  0.05s  At the nursery,
+-  1.00s  plants look so *healthy*...
+-  1.75s  but once we bring them home,
+-  3.00s  they often *die*.
+-  3.88s  *Why?*
+-  4.55s  The main reason:
+-  5.70s  no *acclimation*.
+-  7.30s  Nurseries always grow plants
+-  9.50s  very *intensively*.
+- 10.68s  The plain water we pour?
+- 12.60s  Nurseries don't use that.
+- 14.55s  They always feed
+- 15.45s  through *fertigation*:
+- 17.26s  *water-soluble* chemical fertilizers
+- 18.70s  mixed into the water.
+- 20.48s  Adding fertilizer to each pot
+- 22.96s  can disturb the *roots*,
+- 24.70s  because the pots are *tiny*.
+- 27.00s  And one more thing:
+- 28.55s  they grow under *shade net*.
+- 29.96s  When we bring a plant
+- 30.90s  to our garden,
+- 32.00s  what happens?
+- 32.88s  Direct *heat stress*
+- 34.64s  can kill it, or shock it.
+- 36.06s  So what should you do?
+- 37.48s  After bringing it home,
+- 39.50s  for a *few days*,
+- 40.50s  keep it out of the sun.
+- 41.92s  Keep it in the *shade*.
+- 43.54s  Then transplant it
+- 44.90s  into your garden.
+- 46.80s  This is called
+- 47.56s  *acclimation*.
+- 48.53s  When a plant sits in *shade*,
+- 50.62s  here's what happens:
+- 51.46s  its *metabolism*
+- 52.60s  slows right down.
+- 53.82s  So when you do transplant it,
+- 56.40s  the plant won't get
+- 58.00s  as *stressed*
+- 59.30s  as it would
+- 60.15s  straight from the nursery.
+- 61.05s  So after bringing plants
+- 62.40s  home from the nursery,
+- 63.85s  never skip *acclimation*.
+- 65.45s  It's that simple.

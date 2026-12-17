@@ -1,0 +1,71 @@
+<template>
+<style>@font-face{font-family:"Anton";src:url("assets/fonts/Anton-Regular.ttf")}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url("assets/fonts/InstrumentSerif-Italic.ttf")}
+#root{position:absolute;inset:0;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.stage{position:absolute;inset:0}
+.page{position:absolute;left:0;top:-20px;width:1080px;height:1960px}
+.pagebg{position:absolute;inset:0;background-size:cover}
+.pagegrain{position:absolute;left:0;top:20px;width:1080px;height:1920px;background:url("assets/grain.jpg");background-size:1080px 1920px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.pc{position:absolute;filter:drop-shadow(0 0 1.2px rgba(255,252,244,.95)) drop-shadow(4px 8px 0 rgba(45,28,10,.22)) drop-shadow(0 14px 16px rgba(30,20,10,.18))}
+.flat{position:absolute}
+.b{position:relative;width:100%;height:100%}
+.tag{font-family:"Space Mono",monospace;font-weight:700;color:#1F1B16;background:#EFE6CF;padding:12px 26px;letter-spacing:.06em;font-size:32px;white-space:nowrap;line-height:1.1}
+.tag.dark{background:#1F1B16;color:#F7F1E3}
+.tag.red{background:#C8302A;color:#F7F1E3}
+.tag.green{background:#2F6B3A;color:#F7F1E3}
+.tag.orange{background:#E8601C;color:#F7F1E3}
+.big{font-family:"Anton";color:#1F1B16;line-height:.95;white-space:nowrap}
+.serif{font-family:"Instrument Serif";font-style:italic;color:#1F1B16;white-space:nowrap}
+.stamp{font-family:"Anton";color:#C8302A;border:9px solid #C8302A;border-radius:14px;padding:6px 26px 2px;letter-spacing:.04em;white-space:nowrap;line-height:1.05}
+.card{position:absolute;inset:0;background:url("assets/chip_white.jpg");background-size:cover;border-radius:6px}
+.letter{display:inline-block;font-family:"Anton";color:#F7F1E3;padding:6px 10px 0;margin:0 3px;line-height:1}
+.tape{position:absolute;width:120px;height:38px;background:rgba(239,230,207,.85)}
+</style>
+<div id="root" data-composition-id="reason" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+  <div id="reason-wrap" class="wrap clip" data-start="0" data-duration="2.95" data-track-index="0">
+    <div id="reason-stage" class="stage"><div style="position:absolute;inset:0;filter:drop-shadow(0 -10px 18px rgba(0,0,0,.35))"><div id="reason-page" class="page" style="clip-path:polygon(0.00% 21.0px,2.78% 20.9px,5.56% 1.2px,8.33% 1.9px,11.11% 18.4px,13.89% 16.2px,16.67% 14.7px,19.44% 6.8px,22.22% 13.3px,25.00% 13.3px,27.78% 12.8px,30.56% 3.5px,33.33% 9.5px,36.11% 8.7px,38.89% 15.9px,41.67% 21.9px,44.44% 20.9px,47.22% 12.0px,50.00% 9.8px,52.78% 5.9px,55.56% 0.8px,58.33% 0.6px,61.11% 10.2px,63.89% 7.0px,66.67% 8.4px,69.44% 19.6px,72.22% 11.6px,75.00% 12.3px,77.78% 5.2px,80.56% 0.5px,83.33% 7.2px,86.11% 3.0px,88.89% 11.2px,91.67% 22.0px,94.44% 14.8px,97.22% 4.0px,100.00% 19.7px,100.00% calc(100% - 17.5px),97.22% calc(100% - 16.2px),94.44% calc(100% - 19.9px),91.67% calc(100% - 16.8px),88.89% calc(100% - 17.4px),86.11% calc(100% - 7.8px),83.33% calc(100% - 21.6px),80.56% calc(100% - 21.2px),77.78% calc(100% - 3.5px),75.00% calc(100% - 16.6px),72.22% calc(100% - 15.7px),69.44% calc(100% - 10.2px),66.67% calc(100% - 11.7px),63.89% calc(100% - 10.8px),61.11% calc(100% - 20.3px),58.33% calc(100% - 11.0px),55.56% calc(100% - 18.3px),52.78% calc(100% - 7.8px),50.00% calc(100% - 19.4px),47.22% calc(100% - 19.8px),44.44% calc(100% - 10.1px),41.67% calc(100% - 12.5px),38.89% calc(100% - 20.2px),36.11% calc(100% - 15.9px),33.33% calc(100% - 10.7px),30.56% calc(100% - 4.9px),27.78% calc(100% - 7.1px),25.00% calc(100% - 15.4px),22.22% calc(100% - 3.7px),19.44% calc(100% - 20.0px),16.67% calc(100% - 5.9px),13.89% calc(100% - 20.1px),11.11% calc(100% - 6.8px),8.33% calc(100% - 21.1px),5.56% calc(100% - 15.5px),2.78% calc(100% - 11.1px),0.00% calc(100% - 11.4px))"><div class="pagebg" style="background-image:url(assets/paper_cream.jpg)"></div><div style="position:absolute;left:0;top:20px;width:1080px;height:1920px"><div id="reason-tag" class="pc" style="left:330px;top:470px;"><div class="b"><div class="tag dark" style="font-size:34px;clip-path:polygon(2px 0%,3px 25%,7px 50%,7px 75%,8px 100%,calc(100% - 7px) 100%,calc(100% - 2px) 75%,calc(100% - 4px) 50%,calc(100% - 6px) 25%,calc(100% - 7px) 0%)">THE MAIN REASON</div></div></div>
+<div id="reason-no" class="pc" style="left:400px;top:590px;"><div class="b"><div class="big" style="font-size:230px;color:#C8302A">NO</div></div></div>
+<div id="reason-l0" class="pc" style="left:52px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#2F6B3A;font-size:120px;width:84px;text-align:center;padding:10px 0 0">A</div></div></div>
+<div id="reason-l1" class="pc" style="left:140px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#C8302A;font-size:120px;width:84px;text-align:center;padding:10px 0 0">C</div></div></div>
+<div id="reason-l2" class="pc" style="left:228px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#E8601C;font-size:120px;width:84px;text-align:center;padding:10px 0 0">C</div></div></div>
+<div id="reason-l3" class="pc" style="left:316px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#1F1B16;font-size:120px;width:84px;text-align:center;padding:10px 0 0">L</div></div></div>
+<div id="reason-l4" class="pc" style="left:404px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#2F6B3A;font-size:120px;width:84px;text-align:center;padding:10px 0 0">I</div></div></div>
+<div id="reason-l5" class="pc" style="left:492px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#C8302A;font-size:120px;width:84px;text-align:center;padding:10px 0 0">M</div></div></div>
+<div id="reason-l6" class="pc" style="left:580px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#E8601C;font-size:120px;width:84px;text-align:center;padding:10px 0 0">A</div></div></div>
+<div id="reason-l7" class="pc" style="left:668px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#1F1B16;font-size:120px;width:84px;text-align:center;padding:10px 0 0">T</div></div></div>
+<div id="reason-l8" class="pc" style="left:756px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#2F6B3A;font-size:120px;width:84px;text-align:center;padding:10px 0 0">I</div></div></div>
+<div id="reason-l9" class="pc" style="left:844px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#C8302A;font-size:120px;width:84px;text-align:center;padding:10px 0 0">O</div></div></div>
+<div id="reason-l10" class="pc" style="left:932px;top:880px;width:84px;height:150px;"><div class="b"><div class="letter" style="background:#E8601C;font-size:120px;width:84px;text-align:center;padding:10px 0 0">N</div></div></div>
+<div id="reason-ul" class="flat" style="left:70px;top:1060px;width:940px;height:22px;"><div class="b"><div style="width:100%;height:100%;background:#F2B33D;border-radius:11px"></div></div></div>
+<div id="reason-sub" class="flat" style="left:210px;top:1130px;"><div class="b"><div class="serif" style="font-size:66px">(skipping acclimatization)</div></div></div></div><div class="pagegrain"></div></div></div></div>
+  </div>
+  <script>
+  (function(){var SID="reason",SEED=16838;var tl=gsap.timeline({paused:true});
+var q=function(n){return "#"+SID+"-"+n};
+function se(name,d){var e=gsap.parseEase(name);var n=Math.max(1,Math.round(d*12));return function(p){return p>=1?1:e(Math.floor(p*n)/n)}}
+function pop(n,at,o){o=o||{};var d=o.d||0.42;tl.fromTo(q(n),{opacity:0,scale:o.s0==null?0.3:o.s0,rotation:o.r0==null?-10:o.r0,x:o.x0||0,y:o.y0||0},{opacity:1,scale:1,rotation:o.r||0,x:0,y:0,duration:d,ease:se(o.e||"back.out(2.2)",d)},at)}
+function slide(n,at,dx,dy,o){o=o||{};var d=o.d||0.42;tl.fromTo(q(n),{opacity:0,x:dx,y:dy,rotation:o.r0||0},{opacity:1,x:0,y:0,rotation:o.r||0,duration:d,ease:se(o.e||"power3.out",d)},at)}
+function hide(n,at,d){d=d||0.25;tl.to(q(n),{opacity:0,scale:0.85,duration:d,ease:se("power2.in",d)},at)}
+function shake(at){var w=q("stage");[[10,-6],[-8,5],[5,-3],[-2,2],[0,0]].forEach(function(v,i){tl.set(w,{x:v[0],y:v[1]},at+i/15)})}
+function stamp(n,at,r){r=r==null?-8:r;tl.fromTo(q(n),{opacity:0,scale:2.4,rotation:r},{opacity:1,scale:1,rotation:r,duration:0.15,ease:"power4.in"},at);shake(at+0.15)}
+function sheetIn(at){tl.fromTo(q("page"),{y:1990,rotation:2.2},{y:0,rotation:0,duration:0.5,ease:"power3.out"},at)}
+function sheetOut(at){tl.to(q("page"),{y:-2060,rotation:-1.8,duration:0.42,ease:"power3.in"},at)}
+function boil(t0,t1){var els=document.querySelectorAll("#"+SID+"-wrap .b");var s=SEED;function r(){s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296-0.5}
+ els.forEach(function(el){for(var t=t0;t<t1;t+=0.125){tl.set(el,{x:r()*2.6,y:r()*2.6,rotation:r()*0.9},t)}})}
+function wilt(sel,at,d){d=d||0.9;tl.to(sel+"-top .lf",{rotation:42,duration:d,ease:se("power2.inOut",d)},at);
+ tl.to(sel+"-top .lf path:first-child",{fill:"#B49A4C",duration:d,ease:se("none",d)},at);
+ tl.to(sel+"-top",{rotation:16,svgOrigin:"120 184",duration:d,ease:se("power2.inOut",d)},at)}
+function draw(sel,at,d){var els=document.querySelectorAll(sel);els.forEach(function(p,i){var L=p.getTotalLength();p.style.strokeDasharray=L;
+ tl.fromTo(p,{strokeDashoffset:L},{strokeDashoffset:0,duration:d,ease:se("power1.inOut",d)},at+i*0.08)})}
+function spin(sel,t0,t1,deg){tl.fromTo(sel,{rotation:0},{rotation:deg,svgOrigin:"100 100",duration:t1-t0,ease:se("none",t1-t0)},t0)}
+
+  sheetIn(0);
+  pop("tag",0.12,{d:.3});pop("no",0.5,{s0:1.8,r0:6,d:.25,e:"power4.in"});pop("l0",1.280,{r0:25,y0:-60,d:.3});pop("l1",1.335,{r0:-25,y0:-60,d:.3});pop("l2",1.390,{r0:25,y0:-60,d:.3});pop("l3",1.445,{r0:-25,y0:-60,d:.3});pop("l4",1.500,{r0:25,y0:-60,d:.3});pop("l5",1.555,{r0:-25,y0:-60,d:.3});pop("l6",1.610,{r0:25,y0:-60,d:.3});pop("l7",1.665,{r0:-25,y0:-60,d:.3});pop("l8",1.720,{r0:25,y0:-60,d:.3});pop("l9",1.775,{r0:-25,y0:-60,d:.3});pop("l10",1.830,{r0:25,y0:-60,d:.3});tl.fromTo(q("ul"),{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:.4,ease:se("power2.out",.4)},1.85);
+pop("sub",1.8,{s0:.8,r0:0,d:.3});
+  boil(0,2.95);
+  tl.set({},{},2.95);
+  window.__timelines["reason"]=tl;})();
+  </script>
+</div>
+</template>

@@ -1,0 +1,78 @@
+<template>
+<style>@font-face{font-family:"Anton";src:url("assets/fonts/Anton-Regular.ttf")}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url("assets/fonts/InstrumentSerif-Italic.ttf")}
+#root{position:absolute;inset:0;overflow:hidden}
+.wrap{position:absolute;inset:0}
+.stage{position:absolute;inset:0}
+.page{position:absolute;left:0;top:-20px;width:1080px;height:1960px}
+.pagebg{position:absolute;inset:0;background-size:cover}
+.pagegrain{position:absolute;left:0;top:20px;width:1080px;height:1920px;background:url("assets/grain.jpg");background-size:1080px 1920px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.pc{position:absolute;filter:drop-shadow(0 0 1.2px rgba(255,252,244,.95)) drop-shadow(4px 8px 0 rgba(45,28,10,.22)) drop-shadow(0 14px 16px rgba(30,20,10,.18))}
+.flat{position:absolute}
+.b{position:relative;width:100%;height:100%}
+.tag{font-family:"Space Mono",monospace;font-weight:700;color:#1F1B16;background:#EFE6CF;padding:12px 26px;letter-spacing:.06em;font-size:32px;white-space:nowrap;line-height:1.1}
+.tag.dark{background:#1F1B16;color:#F7F1E3}
+.tag.red{background:#C8302A;color:#F7F1E3}
+.tag.green{background:#2F6B3A;color:#F7F1E3}
+.tag.orange{background:#E8601C;color:#F7F1E3}
+.big{font-family:"Anton";color:#1F1B16;line-height:.95;white-space:nowrap}
+.serif{font-family:"Instrument Serif";font-style:italic;color:#1F1B16;white-space:nowrap}
+.stamp{font-family:"Anton";color:#C8302A;border:9px solid #C8302A;border-radius:14px;padding:6px 26px 2px;letter-spacing:.04em;white-space:nowrap;line-height:1.05}
+.card{position:absolute;inset:0;background:url("assets/chip_white.jpg");background-size:cover;border-radius:6px}
+.letter{display:inline-block;font-family:"Anton";color:#F7F1E3;padding:6px 10px 0;margin:0 3px;line-height:1}
+.tape{position:absolute;width:120px;height:38px;background:rgba(239,230,207,.85)}
+</style>
+<div id="root" data-composition-id="fert" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
+  <div id="fert-wrap" class="wrap clip" data-start="0" data-duration="5.98" data-track-index="0">
+    <div id="fert-stage" class="stage"><div style="position:absolute;inset:0;filter:drop-shadow(0 -10px 18px rgba(0,0,0,.35))"><div id="fert-page" class="page" style="clip-path:polygon(0.00% 13.7px,2.78% 16.3px,5.56% 17.5px,8.33% 20.7px,11.11% 16.3px,13.89% 20.3px,16.67% 0.6px,19.44% 10.2px,22.22% 20.8px,25.00% 14.3px,27.78% 19.8px,30.56% 2.5px,33.33% 10.3px,36.11% 5.4px,38.89% 12.0px,41.67% 12.6px,44.44% 0.3px,47.22% 4.8px,50.00% 6.1px,52.78% 20.2px,55.56% 16.8px,58.33% 3.5px,61.11% 17.5px,63.89% 3.1px,66.67% 13.6px,69.44% 2.8px,72.22% 0.0px,75.00% 19.2px,77.78% 4.6px,80.56% 4.7px,83.33% 21.6px,86.11% 19.2px,88.89% 6.4px,91.67% 21.2px,94.44% 11.9px,97.22% 14.9px,100.00% 4.5px,100.00% calc(100% - 20.7px),97.22% calc(100% - 15.2px),94.44% calc(100% - 21.3px),91.67% calc(100% - 19.7px),88.89% calc(100% - 6.6px),86.11% calc(100% - 7.9px),83.33% calc(100% - 3.7px),80.56% calc(100% - 3.2px),77.78% calc(100% - 1.4px),75.00% calc(100% - 6.6px),72.22% calc(100% - 13.3px),69.44% calc(100% - 0.1px),66.67% calc(100% - 14.9px),63.89% calc(100% - 7.4px),61.11% calc(100% - 6.8px),58.33% calc(100% - 18.0px),55.56% calc(100% - 10.6px),52.78% calc(100% - 6.9px),50.00% calc(100% - 10.6px),47.22% calc(100% - 15.5px),44.44% calc(100% - 1.3px),41.67% calc(100% - 21.5px),38.89% calc(100% - 0.5px),36.11% calc(100% - 16.5px),33.33% calc(100% - 18.6px),30.56% calc(100% - 0.4px),27.78% calc(100% - 17.3px),25.00% calc(100% - 8.1px),22.22% calc(100% - 12.7px),19.44% calc(100% - 0.2px),16.67% calc(100% - 1.0px),13.89% calc(100% - 4.0px),11.11% calc(100% - 21.0px),8.33% calc(100% - 4.3px),5.56% calc(100% - 16.6px),2.78% calc(100% - 20.5px),0.00% calc(100% - 20.7px))"><div class="pagebg" style="background-image:url(assets/paper_cream.jpg)"></div><div style="position:absolute;left:0;top:20px;width:1080px;height:1920px"><div id="fert-tag" class="pc" style="left:170px;top:320px;"><div class="b"><div class="tag dark" style="font-size:34px;clip-path:polygon(2px 0%,3px 25%,7px 50%,7px 75%,8px 100%,calc(100% - 7px) 100%,calc(100% - 2px) 75%,calc(100% - 4px) 50%,calc(100% - 6px) 25%,calc(100% - 7px) 0%)">WHAT NURSERIES DO INSTEAD</div></div></div>
+<div id="fert-w1" class="pc" style="left:70px;top:430px;"><div class="b"><div class="letter" style="background:#E8601C;font-size:78px;padding:10px 22px 2px">FERTILIZER</div></div></div>
+<div id="fert-plus" class="flat" style="left:505px;top:432px;"><div class="b"><div class="big" style="font-size:90px">+</div></div></div>
+<div id="fert-w2" class="pc" style="left:590px;top:430px;"><div class="b"><div class="letter" style="background:#3E7FA6;font-size:78px;padding:10px 22px 2px">IRRIGATION</div></div></div>
+<div id="fert-eq" class="flat" style="left:115px;top:560px;"><div class="b"><div class="big" style="font-size:150px"><span style="color:#E8601C">FERTI</span><span style="color:#3E7FA6">GATION</span></div></div></div>
+<div id="fert-bag" class="pc" style="left:60px;top:790px;width:190px;height:240px;"><div class="b"><svg viewBox="0 0 220 280" width="100%" height="100%" overflow="visible">
+<path d="M30 40 L190 40 L200 270 L20 270 Z" fill="#E9DCC0"/><path d="M30 40 L190 40 L180 70 L40 70 Z" fill="#CDBB96"/>
+<rect x="45" y="110" width="130" height="90" fill="#E8601C"/>
+<text x="110" y="168" text-anchor="middle" font-family="Anton" font-size="46" fill="#F7F1E3">NPK</text>
+<text x="110" y="238" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="34" fill="#1F1B16">SOLUBLE</text></svg></div></div>
+<div id="fert-tank" class="pc" style="left:270px;top:820px;width:220px;height:290px;"><div class="b"><svg viewBox="0 0 240 320" width="100%" height="100%" overflow="visible">
+<rect x="20" y="30" width="200" height="280" rx="18" fill="#D8E6EC" stroke="#1F1B16" stroke-width="5"/>
+<rect id="fert-t-water" x="25" y="130" width="190" height="175" rx="12" fill="#6FA8C7"/><circle class="gr" cx="50" cy="170" r="5" fill="#E8601C"/><circle class="gr" cx="87" cy="223" r="5" fill="#E8601C"/><circle class="gr" cx="124" cy="276" r="5" fill="#E8601C"/><circle class="gr" cx="161" cy="219" r="5" fill="#E8601C"/><circle class="gr" cx="198" cy="272" r="5" fill="#E8601C"/><circle class="gr" cx="85" cy="215" r="5" fill="#E8601C"/><circle class="gr" cx="122" cy="268" r="5" fill="#E8601C"/><circle class="gr" cx="159" cy="211" r="5" fill="#E8601C"/><circle class="gr" cx="196" cy="264" r="5" fill="#E8601C"/><circle class="gr" cx="83" cy="207" r="5" fill="#E8601C"/><circle class="gr" cx="120" cy="260" r="5" fill="#E8601C"/><circle class="gr" cx="157" cy="203" r="5" fill="#E8601C"/><circle class="gr" cx="194" cy="256" r="5" fill="#E8601C"/><circle class="gr" cx="81" cy="199" r="5" fill="#E8601C"/><circle class="gr" cx="118" cy="252" r="5" fill="#E8601C"/><circle class="gr" cx="155" cy="195" r="5" fill="#E8601C"/>
+<rect x="210" y="270" width="40" height="18" fill="#3D3A34"/></svg></div></div>
+<div id="fert-pots" class="pc" style="left:560px;top:960px;width:460px;height:230px;"><div class="b"><svg viewBox="-40 -20 420 190" width="100%" height="100%" overflow="visible"><rect x="-40" y="-14" width="420" height="12" rx="6" fill="#3D3A34"/><rect x="58.333333333333336" y="-6" width="10" height="14" fill="#3D3A34"/><rect x="185.0" y="-6" width="10" height="14" fill="#3D3A34"/><rect x="311.6666666666667" y="-6" width="10" height="14" fill="#3D3A34"/><g transform="translate(23.333333333333336 70)"><path d="M10 40 L70 40 L63 95 L17 95 Z" fill="#C4622D"/><rect x="5" y="32" width="70" height="12" fill="#D9743A"/><path d="M40 34 C38 20 42 8 40 -10" stroke="#2F6B3A" stroke-width="5" fill="none"/><g transform="translate(40 10) rotate(-30) scale(0.4)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#4F9A45"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(40 10) scale(-1,1) rotate(-30) scale(0.4)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#6DB556"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(40 -8) rotate(-50) scale(0.32)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#6DB556"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(40 -8) scale(-1,1) rotate(-50) scale(0.32)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#4F9A45"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g></g><path id="fert-r-drop0" d="M63.333333333333336 0 q7 12 0 20 q-7 -8 0 -20Z" fill="#6FA8C7"/><g transform="translate(150.0 70)"><path d="M10 40 L70 40 L63 95 L17 95 Z" fill="#C4622D"/><rect x="5" y="32" width="70" height="12" fill="#D9743A"/><path d="M40 34 C38 20 42 8 40 -10" stroke="#2F6B3A" stroke-width="5" fill="none"/><g transform="translate(40 10) rotate(-30) scale(0.4)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#4F9A45"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(40 10) scale(-1,1) rotate(-30) scale(0.4)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#6DB556"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(40 -8) rotate(-50) scale(0.32)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#6DB556"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(40 -8) scale(-1,1) rotate(-50) scale(0.32)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#4F9A45"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g></g><path id="fert-r-drop1" d="M190.0 0 q7 12 0 20 q-7 -8 0 -20Z" fill="#6FA8C7"/><g transform="translate(276.6666666666667 70)"><path d="M10 40 L70 40 L63 95 L17 95 Z" fill="#C4622D"/><rect x="5" y="32" width="70" height="12" fill="#D9743A"/><path d="M40 34 C38 20 42 8 40 -10" stroke="#2F6B3A" stroke-width="5" fill="none"/><g transform="translate(40 10) rotate(-30) scale(0.4)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#4F9A45"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(40 10) scale(-1,1) rotate(-30) scale(0.4)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#6DB556"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(40 -8) rotate(-50) scale(0.32)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#6DB556"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(40 -8) scale(-1,1) rotate(-50) scale(0.32)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#4F9A45"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g></g><path id="fert-r-drop2" d="M316.6666666666667 0 q7 12 0 20 q-7 -8 0 -20Z" fill="#6FA8C7"/></svg></div></div>
+<div id="fert-lab" class="pc" style="left:140px;top:1230px;"><div class="b"><div class="tag " style="font-size:30px;clip-path:polygon(1px 0%,4px 25%,4px 50%,3px 75%,2px 100%,calc(100% - 5px) 100%,calc(100% - 5px) 75%,calc(100% - 2px) 50%,calc(100% - 7px) 25%,calc(100% - 5px) 0%)">WATER-SOLUBLE CHEMICAL FERTILIZER</div></div></div></div><div class="pagegrain"></div></div></div></div>
+  </div>
+  <script>
+  (function(){var SID="fert",SEED=40595;var tl=gsap.timeline({paused:true});
+var q=function(n){return "#"+SID+"-"+n};
+function se(name,d){var e=gsap.parseEase(name);var n=Math.max(1,Math.round(d*12));return function(p){return p>=1?1:e(Math.floor(p*n)/n)}}
+function pop(n,at,o){o=o||{};var d=o.d||0.42;tl.fromTo(q(n),{opacity:0,scale:o.s0==null?0.3:o.s0,rotation:o.r0==null?-10:o.r0,x:o.x0||0,y:o.y0||0},{opacity:1,scale:1,rotation:o.r||0,x:0,y:0,duration:d,ease:se(o.e||"back.out(2.2)",d)},at)}
+function slide(n,at,dx,dy,o){o=o||{};var d=o.d||0.42;tl.fromTo(q(n),{opacity:0,x:dx,y:dy,rotation:o.r0||0},{opacity:1,x:0,y:0,rotation:o.r||0,duration:d,ease:se(o.e||"power3.out",d)},at)}
+function hide(n,at,d){d=d||0.25;tl.to(q(n),{opacity:0,scale:0.85,duration:d,ease:se("power2.in",d)},at)}
+function shake(at){var w=q("stage");[[10,-6],[-8,5],[5,-3],[-2,2],[0,0]].forEach(function(v,i){tl.set(w,{x:v[0],y:v[1]},at+i/15)})}
+function stamp(n,at,r){r=r==null?-8:r;tl.fromTo(q(n),{opacity:0,scale:2.4,rotation:r},{opacity:1,scale:1,rotation:r,duration:0.15,ease:"power4.in"},at);shake(at+0.15)}
+function sheetIn(at){tl.fromTo(q("page"),{y:1990,rotation:2.2},{y:0,rotation:0,duration:0.5,ease:"power3.out"},at)}
+function sheetOut(at){tl.to(q("page"),{y:-2060,rotation:-1.8,duration:0.42,ease:"power3.in"},at)}
+function boil(t0,t1){var els=document.querySelectorAll("#"+SID+"-wrap .b");var s=SEED;function r(){s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296-0.5}
+ els.forEach(function(el){for(var t=t0;t<t1;t+=0.125){tl.set(el,{x:r()*2.6,y:r()*2.6,rotation:r()*0.9},t)}})}
+function wilt(sel,at,d){d=d||0.9;tl.to(sel+"-top .lf",{rotation:42,duration:d,ease:se("power2.inOut",d)},at);
+ tl.to(sel+"-top .lf path:first-child",{fill:"#B49A4C",duration:d,ease:se("none",d)},at);
+ tl.to(sel+"-top",{rotation:16,svgOrigin:"120 184",duration:d,ease:se("power2.inOut",d)},at)}
+function draw(sel,at,d){var els=document.querySelectorAll(sel);els.forEach(function(p,i){var L=p.getTotalLength();p.style.strokeDasharray=L;
+ tl.fromTo(p,{strokeDashoffset:L},{strokeDashoffset:0,duration:d,ease:se("power1.inOut",d)},at+i*0.08)})}
+function spin(sel,t0,t1,deg){tl.fromTo(sel,{rotation:0},{rotation:deg,svgOrigin:"100 100",duration:t1-t0,ease:se("none",t1-t0)},t0)}
+
+  sheetIn(0);sheetOut(5.560);
+  pop("tag",0.12,{d:.3});
+slide("w1",0.917,-300,0);slide("w2",1.017,300,0);pop("plus",1.067,{d:.25});
+pop("eq",1.567,{s0:1.6,r0:3,d:.28,e:"power4.in"});
+pop("bag",2.767,{y0:-80,r0:-15});pop("tank",2.917,{y0:60,r0:6});
+tl.to(q("bag"),{rotation:-38,x:40,duration:.4,ease:se("power2.inOut",.4)},3.467);
+tl.fromTo("#fert-wrap .gr",{opacity:0,y:-120},{opacity:1,y:0,duration:.45,stagger:.025,ease:se("power1.in",.45)},3.567);
+pop("pots",4.167,{x0:100,r0:5});pop("lab",3.067,{d:.3});
+tl.fromTo("#fert-r-drop0",{opacity:0,y:-10},{opacity:1,y:60,duration:.42,repeat:1,ease:se("power1.in",.42)},4.517);tl.fromTo("#fert-r-drop1",{opacity:0,y:-10},{opacity:1,y:60,duration:.42,repeat:1,ease:se("power1.in",.42)},4.657);tl.fromTo("#fert-r-drop2",{opacity:0,y:-10},{opacity:1,y:60,duration:.42,repeat:1,ease:se("power1.in",.42)},4.797);
+  boil(0,5.98);
+  tl.set({},{},5.98);
+  window.__timelines["fert"]=tl;})();
+  </script>
+</div>
+</template>
