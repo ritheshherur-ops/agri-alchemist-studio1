@@ -4,9 +4,9 @@
 #root{position:absolute;inset:0;overflow:hidden}
 .wrap{position:absolute;inset:0}
 .stage{position:absolute;inset:0}
-.page{position:absolute;left:0;top:-20px;width:1080px;height:1960px}
+.page{position:absolute;left:-30px;top:-20px;width:1140px;height:1960px}
 .pagebg{position:absolute;inset:0;background-size:cover}
-.pagegrain{position:absolute;left:0;top:20px;width:1080px;height:1920px;background:url("assets/grain.jpg");background-size:1080px 1920px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.pagegrain{position:absolute;left:30px;top:20px;width:1080px;height:1920px;background:url("assets/grain.jpg");background-size:1080px 1920px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
 .pc{position:absolute;filter:drop-shadow(0 0 1.2px rgba(255,252,244,.95)) drop-shadow(4px 8px 0 rgba(45,28,10,.22)) drop-shadow(0 14px 16px rgba(30,20,10,.18))}
 .flat{position:absolute}
 .b{position:relative;width:100%;height:100%}
@@ -21,17 +21,18 @@
 .card{position:absolute;inset:0;background:url("assets/chip_white.jpg");background-size:cover;border-radius:6px}
 .letter{display:inline-block;font-family:"Anton";color:#F7F1E3;padding:6px 10px 0;margin:0 3px;line-height:1}
 .tape{position:absolute;width:120px;height:38px;background:rgba(239,230,207,.85)}
-</style>
+
+#shade-wrap .pc > .b{filter:url(#shade-tex)}</style>
 <div id="root" data-composition-id="shade" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
   <div id="shade-wrap" class="wrap clip" data-start="0" data-duration="3.01" data-track-index="0">
-    <div id="shade-stage" class="stage"><div id="shade-sun" class="pc" style="left:770px;top:170px;width:240px;height:240px;"><div class="b"><svg viewBox="-30 -30 260 260" width="100%" height="100%" overflow="visible">
+    <svg width="0" height="0" style="position:absolute"><defs><filter id="shade-tex" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="11" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope="0.42" intercept="0.70"/><feFuncG type="linear" slope="0.42" intercept="0.70"/><feFuncB type="linear" slope="0.42" intercept="0.68"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="d" in2="g2" mode="multiply" result="m"/><feComposite in="m" in2="d" operator="in"/></filter></defs></svg><div id="shade-stage" class="stage"><div id="shade-sun" class="pc" style="left:770px;top:170px;width:240px;height:240px;"><div class="b"><svg viewBox="-30 -30 260 260" width="100%" height="100%" overflow="visible">
 <g id="shade-s-rays"><path transform="rotate(0 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(30 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(60 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(90 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(120 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(150 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(180 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(210 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(240 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(270 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(300 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/><path transform="rotate(330 100 100)" d="M92 12 L108 12 L100 -18 Z" fill="#F2B33D"/></g><circle cx="100" cy="100" r="62" fill="#F2B33D"/><circle cx="100" cy="100" r="46" fill="#F7C65B"/></svg></div></div>
 <div id="shade-net" class="pc" style="left:50px;top:300px;width:980px;height:270px;"><div class="b"><svg viewBox="0 0 980 270" width="100%" height="100%" preserveAspectRatio="none" overflow="visible">
 <defs><pattern id="shade-n-p" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="18" height="18" fill="#2E5E34" fill-opacity=".72"/><rect x="0" y="0" width="18" height="4" fill="#1F4426"/><rect x="0" y="0" width="4" height="18" fill="#1F4426"/></pattern></defs>
 <rect x="-6" y="0" width="16" height="270" rx="6" fill="#6B5240"/><rect x="970" y="0" width="16" height="270" rx="6" fill="#6B5240"/><circle cx="2" cy="10" r="12" fill="#4A382B"/><circle cx="978" cy="10" r="12" fill="#4A382B"/><path d="M0 12 Q490.0 70.80000000000001 980 12 L980 170 Q490.0 228.8 0 170 Z" fill="url(#shade-n-p)"/><path d="M0 12 Q490.0 70.80000000000001 980 12" stroke="#183A20" stroke-width="10" fill="none"/></svg></div></div>
 <div id="shade-rays" class="flat" style="left:120px;top:470px;width:840px;height:90px;"><div class="b"><div style="width:100%;height:100%;background:repeating-linear-gradient(90deg,rgba(255,236,170,.0) 0 26px,rgba(255,236,170,.55) 26px 34px);-webkit-mask:linear-gradient(#000,transparent)"></div></div></div>
-<div id="shade-t1" class="pc" style="left:250px;top:600px;"><div class="b"><div class="tag green" style="font-size:38px;clip-path:polygon(9px 0%,9px 25%,10px 50%,5px 75%,7px 100%,calc(100% - 1px) 100%,calc(100% - 10px) 75%,calc(100% - 8px) 50%,calc(100% - 1px) 25%,calc(100% - 9px) 0%)">GROWN UNDER SHADE NET</div></div></div></div>
+<div id="shade-t1" class="pc" style="left:250px;top:600px;"><div class="b"><div class="tag green" style="font-size:38px;clip-path:polygon(1px 0%,4px 25%,7px 50%,6px 75%,4px 100%,calc(100% - 1px) 100%,calc(100% - 6px) 75%,calc(100% - 4px) 50%,calc(100% - 7px) 25%,calc(100% - 8px) 0%)">GROWN UNDER SHADE NET</div></div></div></div>
   </div>
   <script>
   (function(){var SID="shade",SEED=64352;var tl=gsap.timeline({paused:true});
@@ -42,8 +43,11 @@ function slide(n,at,dx,dy,o){o=o||{};var d=o.d||0.42;tl.fromTo(q(n),{opacity:0,x
 function hide(n,at,d){d=d||0.25;tl.to(q(n),{opacity:0,scale:0.85,duration:d,ease:se("power2.in",d)},at)}
 function shake(at){var w=q("stage");[[10,-6],[-8,5],[5,-3],[-2,2],[0,0]].forEach(function(v,i){tl.set(w,{x:v[0],y:v[1]},at+i/15)})}
 function stamp(n,at,r){r=r==null?-8:r;tl.fromTo(q(n),{opacity:0,scale:2.4,rotation:r},{opacity:1,scale:1,rotation:r,duration:0.15,ease:"power4.in"},at);shake(at+0.15)}
-function sheetIn(at){tl.fromTo(q("page"),{y:1990,rotation:2.2},{y:0,rotation:0,duration:0.5,ease:"power3.out"},at)}
-function sheetOut(at){tl.to(q("page"),{y:-2060,rotation:-1.8,duration:0.42,ease:"power3.in"},at)}
+var IN={up:{y:1990,x:0,rotation:2.2},drop:{y:-1990,x:0,rotation:-2.2},left:{x:-1200,y:0,rotation:-3.5},right:{x:1200,y:0,rotation:3.5}};
+var OUT={up:{y:-2060,rotation:-1.8},down:{y:2060,rotation:1.8},left:{x:-1240,rotation:-3},right:{x:1240,rotation:3}};
+function sheetIn(at,dir){var f=IN[dir||"up"];tl.fromTo(q("page"),f,{x:0,y:0,rotation:0,duration:0.5,ease:"power3.out"},at)}
+function sheetOut(at,dir){var t=Object.assign({duration:0.42,ease:"power3.in"},OUT[dir||"up"]);tl.to(q("page"),t,at)}
+function drift(d){tl.fromTo(q("cam"),{scale:1,y:0,transformOrigin:"50% 42%"},{scale:1.035,y:-14,duration:d,ease:"none"},0)}
 function boil(t0,t1){var els=document.querySelectorAll("#"+SID+"-wrap .b");var s=SEED;function r(){s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296-0.5}
  els.forEach(function(el){for(var t=t0;t<t1;t+=0.125){tl.set(el,{x:r()*2.6,y:r()*2.6,rotation:r()*0.9},t)}})}
 function wilt(sel,at,d){d=d||0.9;tl.to(sel+"-top .lf",{rotation:42,duration:d,ease:se("power2.inOut",d)},at);

@@ -4,9 +4,9 @@
 #root{position:absolute;inset:0;overflow:hidden}
 .wrap{position:absolute;inset:0}
 .stage{position:absolute;inset:0}
-.page{position:absolute;left:0;top:-20px;width:1080px;height:1960px}
+.page{position:absolute;left:-30px;top:-20px;width:1140px;height:1960px}
 .pagebg{position:absolute;inset:0;background-size:cover}
-.pagegrain{position:absolute;left:0;top:20px;width:1080px;height:1920px;background:url("assets/grain.jpg");background-size:1080px 1920px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.pagegrain{position:absolute;left:30px;top:20px;width:1080px;height:1920px;background:url("assets/grain.jpg");background-size:1080px 1920px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
 .pc{position:absolute;filter:drop-shadow(0 0 1.2px rgba(255,252,244,.95)) drop-shadow(4px 8px 0 rgba(45,28,10,.22)) drop-shadow(0 14px 16px rgba(30,20,10,.18))}
 .flat{position:absolute}
 .b{position:relative;width:100%;height:100%}
@@ -21,10 +21,11 @@
 .card{position:absolute;inset:0;background:url("assets/chip_white.jpg");background-size:cover;border-radius:6px}
 .letter{display:inline-block;font-family:"Anton";color:#F7F1E3;padding:6px 10px 0;margin:0 3px;line-height:1}
 .tape{position:absolute;width:120px;height:38px;background:rgba(239,230,207,.85)}
-</style>
+
+#hand-wrap .pc > .b{filter:url(#hand-tex)}</style>
 <div id="root" data-composition-id="hand" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
   <div id="hand-wrap" class="wrap clip" data-start="0" data-duration="2.9" data-track-index="0">
-    <div id="hand-stage" class="stage"><div id="hand-pot" class="pc" style="left:120px;top:360px;width:190px;height:230px;"><div class="b"><svg viewBox="0 0 240 300" width="100%" height="100%" overflow="visible">
+    <svg width="0" height="0" style="position:absolute"><defs><filter id="hand-tex" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="6" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="9" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope="0.42" intercept="0.70"/><feFuncG type="linear" slope="0.42" intercept="0.70"/><feFuncB type="linear" slope="0.42" intercept="0.68"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="d" in2="g2" mode="multiply" result="m"/><feComposite in="m" in2="d" operator="in"/></filter></defs></svg><div id="hand-stage" class="stage"><div id="hand-pot" class="pc" style="left:120px;top:360px;width:190px;height:230px;"><div class="b"><svg viewBox="0 0 240 300" width="100%" height="100%" overflow="visible">
 <ellipse cx="120" cy="292" rx="72" ry="7" fill="rgba(0,0,0,.16)"/>
 <g id="hand-p-top"><path d="M120 184 C117 150 124 110 120 60" stroke="#2F6B3A" stroke-width="8" fill="none" stroke-linecap="round"/><g transform="translate(120 150) rotate(-35) scale(0.9)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#4F9A45"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(120 150) scale(-1,1) rotate(-35) scale(0.9)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#6DB556"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(121 112) rotate(-25) scale(0.8)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#6DB556"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(119 112) scale(-1,1) rotate(-25) scale(0.8)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#4F9A45"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(120 78) rotate(-55) scale(0.65)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#4F9A45"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g><g transform="translate(120 78) scale(-1,1) rotate(-55) scale(0.65)"><g class="lf"><path d="M0 0 C18 -22 54 -24 80 0 C54 24 18 22 0 0Z" style="fill:#6DB556"/><path d="M6 0 L72 0" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></g></g></g>
 <path d="M60 190 L180 190 L167 290 L73 290 Z" fill="#C4622D"/>
@@ -35,8 +36,8 @@
 <div id="hand-scoop" class="pc" style="left:210px;top:290px;width:230px;height:230px;"><div class="b"><svg viewBox="0 0 260 260" width="100%" height="100%" overflow="visible">
 <g id="scoop"><rect x="10" y="40" width="120" height="26" rx="12" fill="#A0522D" transform="rotate(20 70 53)"/>
 <path d="M120 60 L200 70 C210 110 170 130 130 110 Z" fill="#B8BEC2"/></g><circle class="gr" cx="150" cy="120" r="6" fill="#E8601C"/><circle class="gr" cx="163" cy="137" r="6" fill="#E8601C"/><circle class="gr" cx="176" cy="124" r="6" fill="#E8601C"/><circle class="gr" cx="189" cy="141" r="6" fill="#E8601C"/><circle class="gr" cx="162" cy="128" r="6" fill="#E8601C"/><circle class="gr" cx="175" cy="145" r="6" fill="#E8601C"/><circle class="gr" cx="188" cy="132" r="6" fill="#E8601C"/><circle class="gr" cx="161" cy="149" r="6" fill="#E8601C"/></svg></div></div>
-<div id="hand-t1" class="pc" style="left:470px;top:340px;"><div class="b"><div class="tag orange" style="font-size:36px;clip-path:polygon(9px 0%,9px 25%,10px 50%,5px 75%,7px 100%,calc(100% - 1px) 100%,calc(100% - 10px) 75%,calc(100% - 8px) 50%,calc(100% - 1px) 25%,calc(100% - 9px) 0%)">FERTILIZER BY HAND</div></div></div>
-<div id="hand-t2" class="pc" style="left:470px;top:430px;"><div class="b"><div class="tag " style="font-size:36px;clip-path:polygon(8px 0%,2px 25%,8px 50%,3px 75%,8px 100%,calc(100% - 1px) 100%,calc(100% - 2px) 75%,calc(100% - 4px) 50%,calc(100% - 1px) 25%,calc(100% - 3px) 0%)">IN EACH POT?</div></div></div></div>
+<div id="hand-t1" class="pc" style="left:470px;top:340px;"><div class="b"><div class="tag orange" style="font-size:36px;clip-path:polygon(1px 0%,4px 25%,7px 50%,6px 75%,4px 100%,calc(100% - 1px) 100%,calc(100% - 6px) 75%,calc(100% - 4px) 50%,calc(100% - 7px) 25%,calc(100% - 8px) 0%)">FERTILIZER BY HAND</div></div></div>
+<div id="hand-t2" class="pc" style="left:470px;top:430px;"><div class="b"><div class="tag " style="font-size:36px;clip-path:polygon(4px 0%,7px 25%,5px 50%,5px 75%,8px 100%,calc(100% - 2px) 100%,calc(100% - 10px) 75%,calc(100% - 5px) 50%,calc(100% - 1px) 25%,calc(100% - 7px) 0%)">IN EACH POT?</div></div></div></div>
   </div>
   <script>
   (function(){var SID="hand",SEED=48514;var tl=gsap.timeline({paused:true});
@@ -47,8 +48,11 @@ function slide(n,at,dx,dy,o){o=o||{};var d=o.d||0.42;tl.fromTo(q(n),{opacity:0,x
 function hide(n,at,d){d=d||0.25;tl.to(q(n),{opacity:0,scale:0.85,duration:d,ease:se("power2.in",d)},at)}
 function shake(at){var w=q("stage");[[10,-6],[-8,5],[5,-3],[-2,2],[0,0]].forEach(function(v,i){tl.set(w,{x:v[0],y:v[1]},at+i/15)})}
 function stamp(n,at,r){r=r==null?-8:r;tl.fromTo(q(n),{opacity:0,scale:2.4,rotation:r},{opacity:1,scale:1,rotation:r,duration:0.15,ease:"power4.in"},at);shake(at+0.15)}
-function sheetIn(at){tl.fromTo(q("page"),{y:1990,rotation:2.2},{y:0,rotation:0,duration:0.5,ease:"power3.out"},at)}
-function sheetOut(at){tl.to(q("page"),{y:-2060,rotation:-1.8,duration:0.42,ease:"power3.in"},at)}
+var IN={up:{y:1990,x:0,rotation:2.2},drop:{y:-1990,x:0,rotation:-2.2},left:{x:-1200,y:0,rotation:-3.5},right:{x:1200,y:0,rotation:3.5}};
+var OUT={up:{y:-2060,rotation:-1.8},down:{y:2060,rotation:1.8},left:{x:-1240,rotation:-3},right:{x:1240,rotation:3}};
+function sheetIn(at,dir){var f=IN[dir||"up"];tl.fromTo(q("page"),f,{x:0,y:0,rotation:0,duration:0.5,ease:"power3.out"},at)}
+function sheetOut(at,dir){var t=Object.assign({duration:0.42,ease:"power3.in"},OUT[dir||"up"]);tl.to(q("page"),t,at)}
+function drift(d){tl.fromTo(q("cam"),{scale:1,y:0,transformOrigin:"50% 42%"},{scale:1.035,y:-14,duration:d,ease:"none"},0)}
 function boil(t0,t1){var els=document.querySelectorAll("#"+SID+"-wrap .b");var s=SEED;function r(){s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296-0.5}
  els.forEach(function(el){for(var t=t0;t<t1;t+=0.125){tl.set(el,{x:r()*2.6,y:r()*2.6,rotation:r()*0.9},t)}})}
 function wilt(sel,at,d){d=d||0.9;tl.to(sel+"-top .lf",{rotation:42,duration:d,ease:se("power2.inOut",d)},at);

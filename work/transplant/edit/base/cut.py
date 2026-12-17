@@ -9,11 +9,25 @@ SEG = [(0.00, 6.90, 1.0, .45), (7.30, 14.55, 1.12, .42), (14.55, 20.42, 1.0, .45
        (53.68, 61.05, 1.0, .45), (61.05, 66.30, 1.14, .40)]
 
 
+# emphasis punch-ins on key lines (source seconds, extra zoom)
+PUNCH = [(3.30, 4.48, 0.10), (10.68, 12.55, 0.07), (28.55, 29.92, 0.07), (36.10, 37.45, 0.10),
+         (50.62, 51.46, 0.07), (63.85, 65.40, 0.09)]
+
+
 def snap(t):
     return round(round(t * FPS) / FPS, 6)
 
 
 SEG = [(snap(a), snap(b), z, fy) for a, b, z, fy in SEG]
+def punch(a, b):
+    out = ""
+    for pa, pb, k in PUNCH:
+        s0, s1 = max(a, snap(pa)) - a, min(b, snap(pb)) - a
+        if s1 - s0 >= 0.4:
+            out += f"+{k}*between(t,{s0:.4f},{s1:.4f})"
+    return out
+
+
 parts, labels, edl, t = [], [], [], 0.0
 parts.append(f"[0:v]fps={FPS},split={len(SEG)}" + "".join(f"[v{i}]" for i in range(len(SEG))))
 parts.append(f"[0:a]aresample=48000,asplit={len(SEG)}" + "".join(f"[a{i}]" for i in range(len(SEG))))
@@ -22,9 +36,9 @@ for i, (a, b, z, fy) in enumerate(SEG):
     W = int(720 / z) // 2 * 2; H = int(1280 / z) // 2 * 2; x = (720 - W) // 2; y = int((1280 - H) * fy)
     parts.append(
         f"[v{i}]trim=start={a}:end={b},setpts=PTS-STARTPTS,crop={W}:{H}:{x}:{y},scale=1080:1920:flags=lanczos,"
-        f"scale=w='trunc(1080*(1+0.045*t/{d})/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920:(iw-1080)/2:(ih-1920)*{fy},"
+        f"scale=w='trunc(1080*(1+0.045*t/{d})*(1{punch(a, b)})/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920:(iw-1080)/2:(ih-1920)*{fy},"
         "unsharp=5:5:0.5,eq=contrast=1.05:saturation=1.07:gamma=0.98,"
-        "colorbalance=rs=0.02:gs=0.0:bs=-0.03:rm=0.02:bm=-0.02,setsar=1,format=yuv420p"
+        "colorbalance=rs=0.02:gs=0.0:bs=-0.03:rm=0.02:bm=-0.02,vignette=angle=0.42,noise=c0s=5:c0f=t,setsar=1,format=yuv420p"
         f"[vv{i}]")
     parts.append(f"[a{i}]atrim=start={a}:end={b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={d-0.03:.4f}:d=0.03[aa{i}]")
     labels.append(f"[vv{i}][aa{i}]")

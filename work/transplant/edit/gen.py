@@ -22,13 +22,17 @@ def o(t):
     return min(DUR, round(EDL[-1]["out_start"] + (t - EDL[-1]["src_in"]), 3))
 
 
-def jag(n=36, amp=22, seed=1, top=True, bottom=True, h=1960):
+def jag(n=36, amp=22, seed=1, side=44):
     r = random.Random(seed)
     pts = []
     for i in range(n + 1):
-        pts.append(f"{i*100/n:.2f}% {r.random()*amp if top else 0:.1f}px")
+        pts.append(f"{i*100/n:.2f}% {r.random()*amp:.1f}px")
+    for i in range(1, side):
+        pts.append(f"calc(100% - {r.random()*amp:.1f}px) {i*100/side:.2f}%")
     for i in range(n, -1, -1):
-        pts.append(f"{i*100/n:.2f}% calc(100% - {r.random()*amp if bottom else 0:.1f}px)")
+        pts.append(f"{i*100/n:.2f}% calc(100% - {r.random()*amp:.1f}px)")
+    for i in range(side - 1, 0, -1):
+        pts.append(f"{r.random()*amp:.1f}px {i*100/side:.2f}%")
     return "polygon(" + ",".join(pts) + ")"
 
 
@@ -46,9 +50,9 @@ CSS = FONTS + """
 #root{position:absolute;inset:0;overflow:hidden}
 .wrap{position:absolute;inset:0}
 .stage{position:absolute;inset:0}
-.page{position:absolute;left:0;top:-20px;width:1080px;height:1960px}
+.page{position:absolute;left:-30px;top:-20px;width:1140px;height:1960px}
 .pagebg{position:absolute;inset:0;background-size:cover}
-.pagegrain{position:absolute;left:0;top:20px;width:1080px;height:1920px;background:url("assets/grain.jpg");background-size:1080px 1920px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.pagegrain{position:absolute;left:30px;top:20px;width:1080px;height:1920px;background:url("assets/grain.jpg");background-size:1080px 1920px;opacity:.35;mix-blend-mode:overlay;pointer-events:none}
 .pc{position:absolute;filter:drop-shadow(0 0 1.2px rgba(255,252,244,.95)) drop-shadow(4px 8px 0 rgba(45,28,10,.22)) drop-shadow(0 14px 16px rgba(30,20,10,.18))}
 .flat{position:absolute}
 .b{position:relative;width:100%;height:100%}
@@ -73,8 +77,11 @@ function slide(n,at,dx,dy,o){o=o||{};var d=o.d||0.42;tl.fromTo(q(n),{opacity:0,x
 function hide(n,at,d){d=d||0.25;tl.to(q(n),{opacity:0,scale:0.85,duration:d,ease:se("power2.in",d)},at)}
 function shake(at){var w=q("stage");[[10,-6],[-8,5],[5,-3],[-2,2],[0,0]].forEach(function(v,i){tl.set(w,{x:v[0],y:v[1]},at+i/15)})}
 function stamp(n,at,r){r=r==null?-8:r;tl.fromTo(q(n),{opacity:0,scale:2.4,rotation:r},{opacity:1,scale:1,rotation:r,duration:0.15,ease:"power4.in"},at);shake(at+0.15)}
-function sheetIn(at){tl.fromTo(q("page"),{y:1990,rotation:2.2},{y:0,rotation:0,duration:0.5,ease:"power3.out"},at)}
-function sheetOut(at){tl.to(q("page"),{y:-2060,rotation:-1.8,duration:0.42,ease:"power3.in"},at)}
+var IN={up:{y:1990,x:0,rotation:2.2},drop:{y:-1990,x:0,rotation:-2.2},left:{x:-1200,y:0,rotation:-3.5},right:{x:1200,y:0,rotation:3.5}};
+var OUT={up:{y:-2060,rotation:-1.8},down:{y:2060,rotation:1.8},left:{x:-1240,rotation:-3},right:{x:1240,rotation:3}};
+function sheetIn(at,dir){var f=IN[dir||"up"];tl.fromTo(q("page"),f,{x:0,y:0,rotation:0,duration:0.5,ease:"power3.out"},at)}
+function sheetOut(at,dir){var t=Object.assign({duration:0.42,ease:"power3.in"},OUT[dir||"up"]);tl.to(q("page"),t,at)}
+function drift(d){tl.fromTo(q("cam"),{scale:1,y:0,transformOrigin:"50% 42%"},{scale:1.035,y:-14,duration:d,ease:"none"},0)}
 function boil(t0,t1){var els=document.querySelectorAll("#"+SID+"-wrap .b");var s=SEED;function r(){s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296-0.5}
  els.forEach(function(el){for(var t=t0;t<t1;t+=0.125){tl.set(el,{x:r()*2.6,y:r()*2.6,rotation:r()*0.9},t)}})}
 function wilt(sel,at,d){d=d||0.9;tl.to(sel+"-top .lf",{rotation:42,duration:d,ease:se("power2.inOut",d)},at);
@@ -90,8 +97,8 @@ SCENES = []
 
 
 class Scene:
-    def __init__(self, sid, src0, src1, kind="overlay", bg=None, start=None, end=None, enter=True, exit=True, seed=1):
-        self.sid, self.kind, self.bg = sid, kind, bg
+    def __init__(self, sid, src0, src1, kind="overlay", bg=None, start=None, end=None, enter=True, exit=True, seed=1, ein="up", eout="up"):
+        self.sid, self.kind, self.bg, self.ein, self.eout = sid, kind, bg, ein, eout
         self.start = o(src0) if start is None else start
         self.end = (o(src1) if end is None else end)
         self.enter, self.exit = enter, exit
@@ -123,17 +130,26 @@ class Scene:
         if self.kind == "takeover":
             body = (f'<div id="{self.sid}-page" class="page" style="clip-path:{jag(seed=self.seed)}">'
                     f'<div class="pagebg" style="background-image:url(assets/{self.bg})"></div>'
-                    f'<div style="position:absolute;left:0;top:20px;width:1080px;height:1920px">{inner}</div>'
+                    f'<div id="{self.sid}-cam" style="position:absolute;left:30px;top:20px;width:1080px;height:1920px">{inner}</div>'
                     f'<div class="pagegrain"></div></div>')
-            body = f'<div style="position:absolute;inset:0;filter:drop-shadow(0 -10px 18px rgba(0,0,0,.35))">{body}</div>'
-            pre = (["sheetIn(0);"] if self.enter else []) + ([f"sheetOut({dur-0.42:.3f});"] if self.exit else [])
+            body = f'<div style="position:absolute;inset:0;filter:drop-shadow(0 0 22px rgba(0,0,0,.38))">{body}</div>'
+            pre = ([f'sheetIn(0,"{self.ein}");'] if self.enter else []) + ([f'sheetOut({dur-0.42:.3f},"{self.eout}");'] if self.exit else []) + [f"drift({dur});"]
         else:
             body, pre = inner, []
+        tex = (f'<svg width="0" height="0" style="position:absolute"><defs><filter id="{self.sid}-tex" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">'
+               f'<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="{self.seed}" result="w"/>'
+               f'<feDisplacementMap in="SourceGraphic" in2="w" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/>'
+               f'<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="{self.seed+3}" result="n"/>'
+               f'<feColorMatrix in="n" type="saturate" values="0" result="g"/>'
+               f'<feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope="0.42" intercept="0.70"/><feFuncG type="linear" slope="0.42" intercept="0.70"/>'
+               f'<feFuncB type="linear" slope="0.42" intercept="0.68"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>'
+               f'<feBlend in="d" in2="g2" mode="multiply" result="m"/><feComposite in="m" in2="d" operator="in"/></filter></defs></svg>')
         html = f"""<template>
-<style>{CSS}</style>
+<style>{CSS}
+#{self.sid}-wrap .pc > .b{{filter:url(#{self.sid}-tex)}}</style>
 <div id="root" data-composition-id="{self.sid}" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-overflow>
   <div id="{self.sid}-wrap" class="wrap clip" data-start="0" data-duration="{dur}" data-track-index="0">
-    <div id="{self.sid}-stage" class="stage">{body}</div>
+    {tex}<div id="{self.sid}-stage" class="stage">{body}</div>
   </div>
   <script>
   (function(){{var SID="{self.sid}",SEED={1000+self.seed*7919};var tl=gsap.timeline({{paused:true}});{JS}
@@ -158,10 +174,10 @@ s.tag("tagB", 760, 300, "YOUR HOME", "orange", 30)
 s.el("plantB", 790, 360, 200, 250, S.plant("hook-pb"))
 s.el("arrow", 400, 440, 220, 80, S.arrow("#1F1B16"))
 s.el("why", 330, 350, None, None, '<div class="stamp" style="font-size:150px;background:rgba(247,241,227,.88)">WHY?</div>')
-s.a(f"""pop("tagA",0.0,{{d:.3}});pop("plantA",0.05,{{y0:40}});
+s.a(f"""
 pop("tagB",{s.t(1.75)});pop("plantB",{s.t(1.8)},{{y0:40}});slide("arrow",{s.t(1.6)},-80,0);
 wilt("#hook-pb",{s.t(3.05)},0.8);hide("arrow",{s.t(3.75)},0.2);stamp("why",{s.t(3.92)},-6);""")
-s.sfx("sfx/flap.wav", 0.05, 0.4); s.sfx("sfx/flap.wav", 1.8, 0.4); s.sfx("sfx/stamp.wav", 3.92 + 0.12, 0.7)
+s.sfx("sfx/flap.wav", 1.8, 0.4); s.sfx("sfx/stamp.wav", 3.92 + 0.12, 0.7)
 
 # 2. REASON takeover src 4.5 -> covered by nursery sheet
 s2_end = o(7.30) + 0.55
@@ -183,13 +199,13 @@ for i in range(0, len(letters), 3):
     s.sfx("sfx/pop.wav", rel=s.t(5.78) + i * 0.055, vol=0.35)
 
 # 3. NURSERY takeover src 7.3-10.66
-s = Scene("nursery", 7.30, 10.66, "takeover", "paper_kraft.jpg", seed=3)
+s = Scene("nursery", 7.30, 10.66, "takeover", "paper_kraft.jpg", seed=3, ein="right", eout="left")
 s.tag("tag", 180, 330, "HOW NURSERIES GROW PLANTS", "dark", 34)
 s.el("gh", 90, 450, 900, 560, S.greenhouse("nursery-gh"))
 s.el("gauge", 640, 1010, 340, 210, S.gauge("nursery-g"), z=3)
 s.tag("gl", 650, 1235, "GROWTH SPEED", "", 30)
 s.el("lab", 80, 1080, None, None, '<div class="serif" style="font-size:78px">pushed to grow</div><div class="big" style="font-size:118px;color:#C8302A">FAST</div>', cls="flat")
-s.a(f"""pop("tag",0.12,{{d:.3}});pop("gh",0.4,{{s0:.6,r0:-3,y0:60}});
+s.a(f"""pop("tag",0.12,{{d:.3}});pop("gh",0.12,{{s0:.85,r0:-3,y0:40,d:.35}});
 tl.fromTo("#nursery-wrap .gp",{{scaleY:.15,transformOrigin:"50% 100%"}},{{scaleY:1,duration:.5,stagger:.03,ease:se("back.out(2)",.5)}},{s.t(8.6)});
 pop("gauge",{s.t(8.9)},{{d:.3}});pop("gl",{s.t(9.0)},{{d:.25}});
 tl.fromTo("#nursery-g-needle",{{rotation:-75,svgOrigin:"170 180"}},{{rotation:70,svgOrigin:"170 180",duration:.6,ease:se("back.out(3)",.6)}},{s.t(9.2)});
@@ -209,7 +225,7 @@ tl.fromTo("#water-c-body",{{rotation:0,svgOrigin:"95 140"}},{{rotation:18,svgOri
 s.sfx("sfx/flap.wav", 10.9, 0.4); s.sfx("sfx/stamp.wav", 13.32, 0.6)
 
 # 5. FERTIGATION takeover src 14.55-20.45
-s = Scene("fert", 14.55, 20.45, "takeover", "paper_cream.jpg", seed=5)
+s = Scene("fert", 14.55, 20.45, "takeover", "paper_cream.jpg", seed=5, ein="left", eout="up")
 s.tag("tag", 170, 320, "WHAT NURSERIES DO INSTEAD", "dark", 34)
 s.el("w1", 70, 430, None, None, '<div class="letter" style="background:#E8601C;font-size:78px;padding:10px 22px 2px">FERTILIZER</div>')
 s.el("plus", 505, 432, None, None, '<div class="big" style="font-size:90px">+</div>', cls="flat")
@@ -222,13 +238,13 @@ s.tag("lab", 140, 1230, "WATER-SOLUBLE CHEMICAL FERTILIZER", "", 30)
 s.a(f"""pop("tag",0.12,{{d:.3}});
 slide("w1",{s.t(15.45)},-300,0);slide("w2",{s.t(15.55)},300,0);pop("plus",{s.t(15.6)},{{d:.25}});
 pop("eq",{s.t(16.1)},{{s0:1.6,r0:3,d:.28,e:"power4.in"}});
-pop("bag",{s.t(17.3)},{{y0:-80,r0:-15}});pop("tank",{s.t(17.45)},{{y0:60,r0:6}});
+pop("bag",0.15,{{y0:-60,r0:-12,d:.35}});pop("tank",0.2,{{y0:50,r0:6,d:.35}});
 tl.to(q("bag"),{{rotation:-38,x:40,duration:.4,ease:se("power2.inOut",.4)}},{s.t(18.0)});
 tl.fromTo("#fert-wrap .gr",{{opacity:0,y:-120}},{{opacity:1,y:0,duration:.45,stagger:.025,ease:se("power1.in",.45)}},{s.t(18.1)});
-pop("pots",{s.t(18.7)},{{x0:100,r0:5}});pop("lab",{s.t(17.6)},{{d:.3}});
+pop("pots",0.25,{{x0:80,r0:5,d:.35}});pop("lab",{s.t(17.6)},{{d:.3}});
 """ + "".join(f'tl.fromTo("#fert-r-drop{i}",{{opacity:0,y:-10}},{{opacity:1,y:60,duration:.42,repeat:1,ease:se("power1.in",.42)}},{s.t(19.05)+i*0.14:.3f});' for i in range(3)))
 s.sfx("sfx/slide.wav", rel=0, vol=0.45); s.sfx("sfx/flap.wav", 15.45, 0.35); s.sfx("sfx/stamp.wav", 16.2, 0.5)
-s.sfx("sfx/flap.wav", 17.3, 0.35); s.sfx("sfx/pop.wav", 18.7, 0.35)
+s.sfx("sfx/pop.wav", 18.1, 0.3)
 
 # 6. HAND FEEDING overlay src 20.45-22.9
 s = Scene("hand", 20.20, 23.10, seed=6)
@@ -242,13 +258,13 @@ pop("t1",{s.t(21.3)},{{d:.3}});pop("t2",{s.t(21.6)},{{d:.3}});""")
 s.sfx("sfx/flap.wav", 20.7, 0.4)
 
 # 7. ROOTS takeover src 22.9-26.95
-s = Scene("roots", 22.90, 26.95, "takeover", "paper_dark.jpg", seed=7)
+s = Scene("roots", 22.90, 26.95, "takeover", "paper_dark.jpg", seed=7, ein="up", eout="down")
 s.tag("tag", 250, 320, "INSIDE A NURSERY POT", "", 34)
 s.el("pot", 200, 400, 600, 660, S.rootpot("roots-r"))
 s.el("st", 330, 820, None, None, '<div class="stamp" style="font-size:66px;background:rgba(247,241,227,.94)">ROOTS DISTURBED</div>')
 s.el("rule", 860, 590, 60, 470, '<div style="width:100%;height:100%;border:7px solid #F2B33D;border-left:none"></div>', cls="flat")
 s.tag("tiny", 640, 1110, "TINY POT", "orange", 40)
-s.a(f"""pop("tag",0.12,{{d:.3}});pop("pot",0.4,{{s0:.7,r0:-4,y0:60}});draw("#roots-wrap .rt",{s.t(23.2)},.7);
+s.a(f"""pop("tag",0.12,{{d:.3}});pop("pot",0.12,{{s0:.85,r0:-4,y0:40,d:.35}});draw("#roots-wrap .rt",{s.t(23.2)},.7);
 tl.to("#roots-wrap .rt",{{stroke:"#E8601C",duration:.25,ease:se("none",.25)}},{s.t(23.9)});
 stamp("st",{s.t(24.05)},-7);
 tl.fromTo(q("rule"),{{scaleY:0,transformOrigin:"50% 0%"}},{{scaleY:1,duration:.35,ease:se("power2.out",.35)}},{s.t(25.2)});
@@ -270,7 +286,7 @@ pop("t1",{s.t(28.6)},{{d:.3}});""")
 s.sfx("sfx/pop.wav", 27.2, 0.35); s.sfx("sfx/slide.wav", 28.25, 0.4)
 
 # 9. COMPARE takeover src 29.96-36.05
-s = Scene("compare", 29.96, 36.06, "takeover", "paper_kraft.jpg", seed=9)
+s = Scene("compare", 29.96, 36.06, "takeover", "paper_kraft.jpg", seed=9, ein="drop", eout="right")
 for side, x in (("L", 45), ("R", 555)):
     s.el(f"card{side}", x, 330, 480, 860, '<div class="card"></div>')
 s.tag("hL", 120, 360, "NURSERY", "green", 40)
@@ -304,7 +320,7 @@ s.sfx("sfx/stamp.wav", 36.4, 0.5); s.sfx("sfx/pop.wav", 36.7, 0.4)
 
 # 11. FIX takeover src 37.48 -> covered by define
 s11_end = o(46.80) + 0.55
-s = Scene("fix", 37.48, None, "takeover", "paper_cream.jpg", end=s11_end, exit=False, seed=11)
+s = Scene("fix", 37.48, None, "takeover", "paper_cream.jpg", end=s11_end, exit=False, seed=11, ein="right")
 s.tag("tag", 230, 320, "STEP 1 · BRING IT HOME", "dark", 32)
 s.tag("tag2", 230, 320, "STEP 2 · A FEW DAYS IN SHADE", "dark", 32)
 s.tag("tag3", 230, 320, "STEP 3 · THEN TRANSPLANT", "green", 32)
@@ -321,7 +337,7 @@ s.el("trowel", 860, 930, 90, 200, S.trowel())
 s.el("arr", 470, 880, 170, 70, S.arrow("#1F1B16"))
 s.a(f"""pop("tag",0.12,{{d:.3}});hide("tag",{s.t(39.4)},.15);pop("tag2",{s.t(39.55)},{{d:.3}});hide("tag2",{s.t(43.5)},.15);pop("tag3",{s.t(43.65)},{{d:.3}});
 pop("cal1",{s.t(38.4)},{{y0:-40,r0:-6}});pop("cal2",{s.t(38.4)},{{y0:-40,r0:-6}});pop("cal3",{s.t(38.4)},{{y0:-40,r0:-6}});pop("cal4",{s.t(38.4)},{{y0:-40,r0:-6}});
-pop("umb",{s.t(38.0)},{{y0:-60}});pop("plant",{s.t(38.2)},{{y0:40}});
+pop("plant",0.15,{{y0:40,d:.35}});pop("umb",{s.t(38.0)},{{y0:-60}});
 pop("sun",{s.t(40.3)},{{r0:-40}});stamp("sx",{s.t(40.9)},0);pop("fewd",{s.t(39.7)},{{d:.3}});
 """ + "".join(f'tl.to(q("cal{d}"),{{y:700,x:{(-1)**d*120},rotation:{(-1)**d*40},opacity:0,duration:.5,ease:se("power2.in",.5)}},{s.t(40.2)+k*0.75:.3f});' for k, d in enumerate([1, 2, 3])) +
     f"""pop("sh",{s.t(42.0)},{{d:.3}});
@@ -335,12 +351,12 @@ for k in range(3):
 s.sfx("sfx/stamp.wav", 41.02, 0.5); s.sfx("sfx/flap.wav", 43.6, 0.35); s.sfx("sfx/pop.wav", 45.25, 0.4)
 
 # 12. DEFINITION takeover src 46.8-48.5
-s = Scene("define", 46.80, 50.62, "takeover", "paper_dark.jpg", seed=12)
+s = Scene("define", 46.80, 50.62, "takeover", "paper_dark.jpg", seed=12, ein="left", eout="up")
 s.tag("tag", 330, 420, "THIS IS CALLED", "", 32)
 s.el("word", 120, 520, None, None, '<div class="serif" style="font-size:150px;color:#F7F1E3">ac·cli·ma·tion</div>', cls="flat")
 s.el("pron", 130, 720, None, None, '<div style="font-family:Space Mono;font-weight:700;font-size:34px;color:#F2B33D">/ˌak-lə-ˈmā-shən/ · noun</div>', cls="flat")
 s.el("def", 130, 820, 840, None, '<div style="font-family:Inter;font-weight:700;font-size:54px;line-height:1.25;color:#F7F1E3">giving a plant time to <span style="background:#2F6B3A;padding:0 10px">slowly adjust</span> to its new conditions.</div>', cls="flat")
-s.a(f"""pop("tag",0.12,{{d:.25}});pop("word",{s.t(47.5)},{{s0:.85,r0:0,d:.3}});pop("pron",{s.t(47.7)},{{s0:.9,r0:0,d:.25}});pop("def",{s.t(47.7)},{{s0:.92,r0:0,d:.3}});""")
+s.a(f"""pop("tag",0.12,{{d:.25}});pop("word",{s.t(47.25)},{{s0:.85,r0:0,d:.3}});pop("pron",{s.t(47.4)},{{s0:.9,r0:0,d:.25}});pop("def",{s.t(47.5)},{{s0:.92,r0:0,d:.3}});""")
 s.sfx("sfx/slide.wav", rel=0, vol=0.45); s.sfx("sfx/flap.wav", 47.55, 0.35)
 
 # 13. METABOLISM overlay src 48.5-53.7
@@ -357,7 +373,7 @@ tl.fromTo(q("snail"),{{opacity:0,x:-220}},{{opacity:1,x:0,duration:1.4,ease:se("
 s.sfx("sfx/flap.wav", 50.7, 0.35); s.sfx("sfx/pop.wav", 51.5, 0.4)
 
 # 14. STRESS CHART takeover src 53.8-61.05
-s = Scene("stress", 53.80, 61.05, "takeover", "paper_cream.jpg", seed=14)
+s = Scene("stress", 53.80, 61.05, "takeover", "paper_cream.jpg", seed=14, ein="drop", eout="left")
 s.el("title", 175, 330, None, None, '<div class="big" style="font-size:110px">TRANSPLANT STRESS</div>', cls="flat")
 s.el("axis", 100, 1190, 880, 10, '<div style="width:100%;height:100%;background:#1F1B16"></div>', cls="flat")
 s.el("barA", 170, 1000, 270, 190, '<div style="width:100%;height:100%;background:#2F6B3A"></div>')
@@ -398,13 +414,14 @@ s = Scene("endc", 65.40, None, "takeover", "paper_kraft.jpg", end=DUR, exit=Fals
 s.el("plant", 400, 380, 280, 350, S.plant("endc-p"))
 s.el("end", 120, 790, None, None, '<div class="letter" style="background:#1F1B16;font-size:118px;padding:14px 36px 4px">IT\'S THAT SIMPLE.</div>')
 s.el("rule", 120, 1010, None, None, '<div class="serif" style="font-size:64px">nursery → shade → garden</div>', cls="flat")
-s.tag("brand", 345, 1180, "AGRI ALCHEMIST", "green", 38)
-s.a(f"""pop("plant",0.35,{{y0:60}});pop("end",{s.t(65.6)},{{s0:1.5,r0:3,d:.22,e:"power4.in"}});pop("rule",{s.t(65.9)},{{s0:.8,r0:0,d:.3}});pop("brand",{s.t(66.1)},{{d:.3}});""")
+s.tag("cta", 150, 1120, "SAVE THIS FOR YOUR NEXT NURSERY TRIP", "orange", 30)
+s.tag("brand", 345, 1230, "AGRI ALCHEMIST", "green", 38)
+s.a(f"""pop("plant",0.35,{{y0:60}});pop("end",{s.t(65.6)},{{s0:1.5,r0:3,d:.22,e:"power4.in"}});pop("rule",{s.t(65.9)},{{s0:.8,r0:0,d:.3}});pop("cta",{s.t(65.8)},{{d:.3}});pop("brand",{s.t(65.95)},{{d:.3}});""")
 s.sfx("sfx/slide.wav", rel=0, vol=0.45); s.sfx("sfx/stamp.wav", 65.72, 0.55); s.sfx("sfx/pop.wav", 66.5, 0.4)
 
 # ---------------------------------------------------------------- captions (source times)
 CAPS = [
-    (0.05, 1.00, "At the nursery,"), (1.00, 1.75, "plants look so *healthy*..."),
+    (0.00, 1.00, "At the nursery,"), (1.00, 1.75, "plants look so *healthy*..."),
     (1.75, 3.00, "but once we bring them home,"), (3.00, 3.88, "they often *die*."), (3.88, 4.48, "*Why?*"),
     (4.55, 5.70, "The main reason:"), (5.70, 6.88, "no *acclimation*."),
     (7.30, 9.50, "Nurseries always grow plants"), (9.50, 10.68, "very *intensively*."),
@@ -445,8 +462,11 @@ def build_captions():
         if s1 - s0 < 0.25:
             s1 = s0 + 0.25
         groups.append(f'<div id="cap-g{i}" class="cg"><span class="cb">{cap_html(txt)}</span></div>')
-        js.append(f'tl.fromTo("#cap-g{i}",{{opacity:0,y:10,visibility:"visible"}},{{opacity:1,y:0,duration:.12,ease:"power2.out"}},{s0:.3f});'
-                  f'tl.to("#cap-g{i}",{{opacity:0,duration:.08,ease:"power2.in"}},{s1-0.08:.3f});tl.set("#cap-g{i}",{{visibility:"hidden"}},{s1:.3f});')
+        if s0 < 0.05:
+            js.append(f'tl.set("#cap-g{i}",{{opacity:1,y:0,visibility:"visible"}},0);')
+        else:
+            js.append(f'tl.fromTo("#cap-g{i}",{{opacity:0,y:10,visibility:"visible"}},{{opacity:1,y:0,duration:.12,ease:"power2.out"}},{s0:.3f});')
+        js.append(f'tl.to("#cap-g{i}",{{opacity:0,duration:.08,ease:"power2.in"}},{s1-0.08:.3f});tl.set("#cap-g{i}",{{visibility:"hidden"}},{s1:.3f});')
     html = f"""<template>
 <style>
 #root{{position:absolute;inset:0;overflow:hidden}}

@@ -19,3 +19,14 @@
 - SFX: synthetic earshot sounds replaced by real CC0 Freesound recordings found via the Openverse API (review/SFX_CREDITS.md).
   SFX peaks sit ~7.5 dB under voice peaks. No music.
 - Final: review/transplant_shock_final_v2.mp4 (-14 LUFS, -1.4 dBTP).
+
+## v3 (polish toward 9.7)
+- Paper fibre texture + rough cut edges on every cutout (per-scene SVG filter on .pc > .b).
+- Varied paper transitions (up / left / right / drop entries; up / down / left / right exits), sheets wider than frame
+  with torn edges on all four sides; slow camera drift (scale 1->1.035) on every paper scene.
+- Main illustration rides in with each sheet (no empty paper on arrival).
+- Keyword punch-ins baked into the base (die/why, plain water, shade net, what should you do, here's what happens,
+  never skip acclimation); subtle documentary grain + vignette on footage.
+- Frame 0 populated (thumbnail), CTA on end card ("Save this for your next nursery trip").
+- Delivery re-encode: x264 slow CRF 18, maxrate 16M (raw render was 238 MB).
+- Sync re-verified: 0 frames / 0 ms. Final: review/transplant_shock_final_v3.mp4.
