@@ -9,3 +9,13 @@
 - Audio: voice cleanup + SFX (paper slide, flap, stamp, tear, pop). USER CHANGE: background music removed in the final.
 - Master: -14 LUFS, -1.5 dBTP. Final: review/transplant_shock_final.mp4.
 - Regenerate: `python3 edit/base/cut.py` (base), `python3 edit/gen.py` (scenes), render from hf/, then `edit/master.sh`.
+
+## v2 (lip-sync fix + real SFX)
+- BUG: v1 cut each segment separately (-ss/-to); video came out up to 63 ms longer than audio per segment, so the voice
+  drifted ~0.33 s ahead of the lips by the end. FIX: edit/base/cut.py now trims video+audio together in one
+  filter graph on frame-snapped cut points (concat v=1:a=1), plus a 24 ms compensation for the cleanup filters' lookahead.
+- Verify every time: `python3 edit/synccheck.py edit/base/base.mp4` (vs source) and `python3 edit/finalcheck.py <final>` (vs base).
+  v2 result: 0 frames / 0 ms in all segments.
+- SFX: synthetic earshot sounds replaced by real CC0 Freesound recordings found via the Openverse API (review/SFX_CREDITS.md).
+  SFX peaks sit ~7.5 dB under voice peaks. No music.
+- Final: review/transplant_shock_final_v2.mp4 (-14 LUFS, -1.4 dBTP).
