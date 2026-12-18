@@ -127,7 +127,19 @@ def ass_time(t):
     t = max(0.0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
-def build_captions():
+CAP_SIZE, CAP_MAX_W = 62, 860
+def split_caption(txt):
+    """One line if it fits CAP_MAX_W at CAP_SIZE, else two balanced lines (break at the space nearest the middle)."""
+    from PIL import ImageFont
+    f = ImageFont.truetype(os.path.join(ROOT, "fonts", "Montserrat-ExtraBold.ttf"), CAP_SIZE)
+    if f.getlength(txt) <= CAP_MAX_W: return [txt]
+    ws = txt.split(); best = None
+    for k in range(1, len(ws)):
+        a, b = " ".join(ws[:k]), " ".join(ws[k:]); m = max(f.getlength(a), f.getlength(b))
+        if best is None or m < best[0]: best = (m, [a, b])
+    return best[1]
+
+def build_captions(draft=False):
     hdr = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -137,13 +149,14 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Montserrat ExtraBold,64,&H00FFFFFF,&H00FFFFFF,&H00141B12,&H8C000000,0,0,0,0,100,100,0.5,0,1,5,3,2,80,80,410,1
-Style: Ink,Montserrat ExtraBold,64,&H002C4A1E,&H002C4A1E,&H00D6ECF4,&H00000000,0,0,0,0,100,100,0.5,0,1,2,0,2,80,80,410,1
+Style: Cap,Montserrat ExtraBold,62,&H00FFFFFF,&H00FFFFFF,&H00141B12,&H8C000000,0,0,0,0,100,100,0.5,0,1,5,3,2,80,80,410,1
+Style: Ink,Montserrat ExtraBold,62,&H002C4A1E,&H002C4A1E,&H00D6ECF4,&H00000000,0,0,0,0,100,100,0.5,0,1,2,0,2,80,80,410,1
+Style: Draft,Space Mono,26,&H30FFFFFF,&H30FFFFFF,&H90000000,&H90000000,1,0,0,0,100,100,2,0,3,6,0,7,24,24,24,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    caps = [(TL.o(a), TL.o(b), txt) for a, b, txt in TL.CAPS]
+    caps = [(TL.o(a), TL.o(b), txt) for a, b, txt in TL.CAPS_EN]
     # while a full paper sheet is fully on screen, captions switch to dark-green ink (keywords terracotta)
     # (FIG 1 is excluded: its caption zone is the dark soil band, where white captions read better)
     wins = [(t_in + S.T_IN, t_out) for t_in, t_out, _, _, fn in S.FULL if fn.__name__ != "f_circ"]
@@ -159,18 +172,23 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         for p0, p1, ink in pieces(a, b):
             if p1 - p0 < 0.04: continue
             hi, base = ("&H4265C1&", "&H2C4A1E&") if ink else ("&H26A8DE&", "&HFFFFFF&")
-            words = []
-            for w in txt.split():
-                key = re.sub(r"[^a-z]", "", w.lower())
-                words.append(f"{{\\c{hi}}}{w}{{\\c{base}}}" if key in TL.KEYWORDS else w)
+            out_lines = []
+            for line in split_caption(txt):
+                words = []
+                for w in line.split():
+                    key = re.sub(r"[^a-z]", "", w.lower())
+                    words.append(f"{{\\c{hi}}}{w}{{\\c{base}}}" if key in TL.KEYWORDS_EN else w)
+                out_lines.append(" ".join(words))
             pop = "{\\fscx92\\fscy92\\t(0,90,\\fscx100\\fscy100)}" if p0 == a else ""
-            lines.append(f"Dialogue: 0,{ass_time(p0)},{ass_time(p1)},{'Ink' if ink else 'Cap'},,0,0,0,,{pop}{' '.join(words)}")
-    path = E("captions.ass")
+            lines.append(f"Dialogue: 0,{ass_time(p0)},{ass_time(p1)},{'Ink' if ink else 'Cap'},,0,0,{375 if len(out_lines) > 1 else 0},,{pop}{(chr(92) + 'N').join(out_lines)}")
+    if draft:
+        lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(TL.TOTAL)},Draft,,0,0,0,,DRAFT · for review")
+    path = E("captions_draft.ass" if draft else "captions.ass")
     open(path, "w").write(hdr + "\n".join(lines) + "\n")
     return path, len(lines)
 
 # ------------------------------------------------------------------ 5. mix, loudness, export
-def main():
+def main(draft=False):
     v = build_voice(); bed = build_bed(v); fx, n_cues = build_sfx()
     mix = v + bed + fx
     save(E("audio", "mix_pre.wav"), mix * 0.5)
@@ -183,14 +201,15 @@ def main():
         i_out, tp_out = lufs(E("audio", "mix.wav"))
         if abs(i_out - target) < 0.2: break
         g += target - i_out
-    cap, n_caps = build_captions()
+    cap, n_caps = build_captions(draft)
     fonts = os.path.join(ROOT, "fonts")
-    final = E("final.mp4")
+    final = E("draft.mp4" if draft else "final.mp4")
+    venc = (["-preset", "veryfast", "-crf", "23"] if draft else
+            ["-preset", "slow", "-crf", "16", "-maxrate", "24M", "-bufsize", "48M"])
     sh(["ffmpeg", "-v", "error", "-y", "-i", E("video_nocap.mp4"), "-i", E("audio", "mix.wav"),
         "-vf", f"ass={cap}:fontsdir={fonts}", "-map", "0:v", "-map", "1:a",
-        "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
-        "-maxrate", "24M", "-bufsize", "48M", "-r", "30", "-g", "60",
-        "-c:a", "aac", "-b:a", "256k", "-ar", str(SR), "-movflags", "+faststart", "-shortest", final])
+        "-c:v", "libx264", *venc, "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-r", "30", "-g", "60",
+        "-c:a", "aac", "-b:a", "256k", "-ar", str(SR), "-movflags", "+faststart", final])
     # report measured levels per stem (what the mix is made of, before the final gain)
     rep = {"voice_stem": lufs(E("audio", "voice.wav")), "bed_stem": lufs(E("audio", "bed.wav")),
            "sfx_stem": lufs(E("audio", "sfx.wav")), "final": lufs(final), "sfx_cues": n_cues, "captions": n_caps}
@@ -198,5 +217,5 @@ def main():
     print(json.dumps(rep, indent=1)); print("wrote", final)
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--captions": print(build_captions())
-    else: main()
+    if "--captions" in sys.argv: print(build_captions("--draft" in sys.argv))
+    else: main(draft="--draft" in sys.argv)

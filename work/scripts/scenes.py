@@ -400,7 +400,7 @@ def s_cta(cv, t, st):
         place(cv, b, 540, 560, anchor=(ax, ay), scale=max(p * (1 - pe), 0.02), depth=1.5 * (1 - pe), jit=("bb", st))
     if t >= T_COMMENT - 0.1 and pe < 1:
         q = pin(t, T_COMMENT - 0.1, 0.3)
-        ct = tag("COMMENT MEIN BATAO", font("anton", 64), PAL["cream"], PAL["terracotta"], seed=141, padx=26, pady=12)
+        ct = tag("TELL ME IN THE COMMENTS", font("anton", 60), PAL["cream"], PAL["terracotta"], seed=141, padx=26, pady=12)
         place(cv, ct, lerp(1700, 560, q) + pe * 1200, 690, rot=-2.5, depth=1.4, jit=("ct", st))
         stroke(cv, catmull([(860, 760), (960, 880), (990, 1040)]), width=6, color=PAL["cream"], progress=prog(t, T_COMMENT + 0.25, 0.4),
                seed=142, arrow=True, kind="ink", shadow=True, alpha=1 - prog(t, T_END - 0.08, 0.1))
@@ -409,7 +409,7 @@ def s_cta(cv, t, st):
         signature(cv, t - (T_END + 0.15), st)
 
 @functools.lru_cache(maxsize=1)
-def _bubble(): return bubble("SAMAJH AAYA?", 96, seed=143)
+def _bubble(): return bubble("GOT IT?", 104, seed=143)
 
 def _fit_letters(text, max_w, size=64):
     while size > 30:

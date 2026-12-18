@@ -97,3 +97,39 @@ CAPS = [
 KEYWORDS = {"climbers", "grab", "circumnutation", "circular", "touch", "calcium", "signals", "mechanosensing", "sense",
             "channels", "tendrils", "tendril", "spiral", "differential", "growth", "cells", "elongate", "curve", "cling",
             "direction", "disha", "thigmotropism", "comment"}
+
+# English captions (translation of the Hinglish speech, timed to the same source spans; word order follows English,
+# so a few chunks are merged across the Hinglish breaks). No caption on "thigmotropism" at the reveal: the cut-out
+# letters carry the word.
+CAPS_EN = [
+ (0.00, 0.74, "Ever wondered"), (0.74, 2.26, "how climbers know"), (2.26, 3.40, "where to grab?"),
+ (5.82, 6.30, "Look,"), (6.56, 7.66, "climbers, of course,"), (7.66, 9.14, "follow the circumnutation process."),
+ (9.28, 9.50, "That is,"), (9.80, 10.70, "the plant grows"), (10.70, 11.76, "in a circular motion,"),
+ (12.04, 13.06, "and this is called"), (13.06, 13.80, "circumnutation."),
+ (14.10, 14.68, "So when the plant"), (14.68, 16.30, "grows in a circular motion,"),
+ (16.50, 18.12, "some part of the plant"), (18.12, 19.46, "touches an object."),
+ (19.78, 21.04, "This activates"), (21.04, 21.96, "calcium signals."),
+ (22.10, 23.08, "Then the plant enters"), (23.08, 23.72, "the next phase,"), (23.76, 24.22, "which we call"),
+ (24.22, 25.30, "mechanosensing."),
+ (25.58, 25.80, "That is,"), (26.26, 27.18, "the plant senses"), (27.18, 27.94, "an object,"),
+ (27.94, 28.90, "and after that"), (28.90, 30.12, "its calcium channels"), (30.12, 30.98, "switch on."),
+ (30.98, 31.92, "So what does it do?"), (31.98, 33.50, "It turns its tendrils"), (33.50, 35.06, "toward the object."),
+ (35.18, 36.40, "When the tendrils"), (36.40, 37.14, "touch the object,"),
+ (37.22, 38.62, "the tendrils have to"), (38.62, 39.66, "spiral toward it."),
+ (39.82, 40.82, "Here comes"), (40.82, 41.72, "differential growth."),
+ (41.86, 42.62, "That is,"), (42.62, 43.40, "the cells on one side"), (43.40, 44.46, "of the tendril"),
+ (44.46, 45.28, "elongate very little,"),
+ (45.30, 46.78, "while the other side"), (46.78, 48.42, "elongates a lot."),
+ (48.46, 49.36, "So what happens?"), (49.46, 51.06, "The tendril curves,"),
+ (51.16, 52.56, "and in a circular motion"), (52.56, 54.20, "it clings to the object."),
+ (54.20, 55.74, "And this whole process"), (55.74, 56.80, "is called…"),
+ (58.18, 59.38, "That is, the plant's movement"), (59.38, 60.22, "and direction"),
+ (60.22, 61.94, "come from an object,"), (62.02, 63.48, "that is, from touch reception."),
+ (63.58, 64.72, "Whatever object"), (64.72, 66.08, "the plant touches,"),
+ (66.18, 66.82, "in that direction"), (66.82, 67.50, "the plant grows."),
+ (70.14, 71.26, "Normally, all climbers"), (71.26, 72.66, "follow this thigmotropism"), (72.66, 73.46, "process."),
+ (73.56, 74.32, "If you got it,"), (74.32, 75.40, "tell me in the comments below."),
+]
+KEYWORDS_EN = {"climbers", "grab", "circumnutation", "circular", "touch", "touches", "calcium", "signals", "mechanosensing",
+               "senses", "channels", "tendrils", "tendril", "spiral", "differential", "growth", "cells", "elongate",
+               "elongates", "curves", "clings", "direction", "thigmotropism", "comments"}
