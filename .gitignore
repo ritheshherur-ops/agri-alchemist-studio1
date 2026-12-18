@@ -2,3 +2,7 @@ __pycache__/
 *.mp4
 *.mov
 edit/
+work/raw/
+work/sfx/bed_*.wav
+work/sfx/notes/pad_D3.wav
+work/sfx/notes/str_D3.wav
