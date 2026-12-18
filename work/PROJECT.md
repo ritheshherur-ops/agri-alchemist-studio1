@@ -21,7 +21,7 @@ Phase 1 analysis, transcript, science check and cut list: `EDITING_MAP.md`.
   They always enter and exit through the top, never over the face.
 - **Definition cards:** circumnutation, mechanosensing, thigmotropism (Greek roots thigma = touch, tropos = turning;
   the highlighter lands on "direction" and "touch" as he says them).
-- **Ending:** SAMAJH AAYA? bubble + COMMENT MEIN BATAO, then a kraft brand card: AGRI ALCHEMIST cut-out letters, sprout
+- **Ending:** GOT IT? bubble + TELL ME IN THE COMMENTS, then a kraft brand card: AGRI ALCHEMIST cut-out letters, sprout
   emblem, "Rithesh Herur" handwritten, @agri_alchemist.
 - **Added annotations (not spoken):** contact side vs outer side labels; "MOST CLIMBERS" (softens "normally saare
   climbers") with pea, cucumber and bitter gourd (all tendril climbers); the channel diagram shows the correct causal
@@ -33,7 +33,8 @@ Phase 1 analysis, transcript, science check and cut list: `EDITING_MAP.md`.
   Baskerville (definitions), Montserrat ExtraBold (captions; static instance made from the variable font).
 - Stop-motion at 12 fps over 30 fps video; textures, scissor rims, torn edges and shadows are all procedural.
 - Grade: natural, slight midtone warmth, saturation +5 % (`compose.py` GRADE).
-- Captions: Hinglish, 2–4 words, white with a dark outline over footage. On paper figures they switch to dark-green
+- Captions: **English** (translated from the Hinglish speech, see `CAPTIONS_EN.md`), 2–5 words, two lines when
+  long, white with a dark outline over footage. On paper figures they switch to dark-green
   ink with terracotta keywords (FIG 1 keeps white because its caption zone is soil). Science words are mustard over
   footage. None on "thigmotropism" at the reveal.
 - Audio (measured): voice stem −16.0 LUFS after HPF, denoise, EQ, de-ess, compression. The music bed (`compose_bed.py`:
@@ -57,6 +58,8 @@ Scenes and timings live in `scripts/scenes.py` (cue times are source timestamps 
 the cut list, punch-ins and captions are in `scripts/timeline.py`.
 
 ## Learned for next time
+- The creator wants a **draft + labelled frames first** and approves before any final export
+  (`finish.py --draft` adds a DRAFT tag). Captions in **English**, even when the speech is Hinglish.
 - faster-whisper's VAD drops long stretches of Hinglish speech. Run without VAD.
 - Thin light-green paper pieces vanish on white buildings: use a vellum panel and darker, thicker strokes.
 - Overlays in the sky zone must leave upward; anything moving down crosses the face.
